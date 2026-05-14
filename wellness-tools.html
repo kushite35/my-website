@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Wellness Tools | Haven of Calmness</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      background-image: url("forest.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #035003;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Add overlay for text readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(55, 59, 55, 0.267);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Nature color palette - earth tones, forest greens */
+    :root {
+      --forest-green: #2e7d32;
+      --sage-green: #6b8e23;
+      --olive-green: #558b2f;
+      --moss-green: #689f38;
+      --earth-brown: #795548;
+      --clay-brown: #8d6e63;
+      --sky-blue: #4fc3f7;
+      --stone-gray: #9e9e9e;
+      --warm-sand: #d7ccc8;
+      --leaf-green: #43a047;
+      --bg-light: #f1f8e9;
+      --bg-warm: #fff8e1;
+      --bg-card: rgba(255, 255, 245, 0.96);
+      --text-primary: #2e3b2c;
+      --text-secondary: #5d4037;
+      --border-glow: rgba(46, 125, 50, 0.25);
+      --shadow-glow: 0 12px 28px rgba(46, 125, 50, 0.1);
+      --radius-card: 32px;
+      --glow-effect: 0 6px 14px rgba(46, 125, 50, 0.15);
+    }
+
+    /* Header - earthy and natural */
+    header {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      border-bottom: 2px solid #a5d6a7;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.9rem;
+      color: #558b2f;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5d4037;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    nav a:hover, nav a.active {
+      border-bottom-color: #689f38;
+      color: #2e7d32;
+    }
+
+    /* Page Banner - nature inspired */
+    .page-banner {
+      background: linear-gradient(125deg, #e8f5e9 0%, #c8e6c9 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(46, 125, 50, 0.06);
+    }
+
+    .page-banner h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .page-banner p {
+      font-size: 1.2rem;
+      color: #5d4037;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.8rem;
+    }
+
+    /* Tool Categories */
+    .tool-category {
+      margin-bottom: 3rem;
+    }
+
+    .category-title {
+      font-size: 1.8rem;
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #a5d6a7;
+      display: inline-block;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Tool Card - natural and earthy */
+    .tool-card {
+      background: rgba(255, 255, 245, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(104, 159, 56, 0.25);
+      cursor: pointer;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      border-color: #689f38;
+      box-shadow: 0 20px 35px -12px rgba(46, 125, 50, 0.2);
+      background: #ffffff;
+    }
+
+    .tool-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .tool-card h3 {
+      font-size: 1.4rem;
+      color: #2e7d32;
+      margin-bottom: 0.5rem;
+    }
+
+    .tool-card p {
+      color: #5d4037;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      background: rgba(46, 125, 50, 0.12);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    /* Modal for interactive tools - nature theme */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 2px solid #689f38;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-content h3 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .modal-content p {
+      color: #5d4037;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .close-modal {
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .close-modal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+
+    /* Breathing Exercise Area */
+    .breathing-area {
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .breath-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(46, 125, 50, 0.15);
+      margin: 1.5rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid #689f38;
+    }
+
+    .breath-circle.active {
+      transform: scale(1.3);
+      background: rgba(46, 125, 50, 0.3);
+      box-shadow: 0 0 30px rgba(46, 125, 50, 0.4);
+    }
+
+    .breath-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    /* Journal Area */
+    .journal-area textarea {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 20px;
+      background: #f1f8e9;
+      border: 1px solid #a5d6a7;
+      color: #2e3b2c;
+      font-family: inherit;
+      resize: vertical;
+      margin: 1rem 0;
+    }
+
+    .journal-area textarea:focus {
+      outline: none;
+      border-color: #689f38;
+      box-shadow: 0 0 0 2px rgba(104, 159, 56, 0.2);
+    }
+
+    /* Gratitude List */
+    .gratitude-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .gratitude-list li {
+      padding: 0.5rem;
+      background: rgba(46, 125, 50, 0.08);
+      margin: 0.5rem 0;
+      border-radius: 12px;
+      color: #5d4037;
+    }
+
+    /* Toast Notifications */
+    .toast-notification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2e7d32;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      z-index: 2000;
+      animation: slideUp 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      font-size: 0.9rem;
+      text-align: center;
+      max-width: 80%;
+    }
+
+    /* Footer - earthy green */
+    footer {
+      background: linear-gradient(110deg, #2e7d32, #1b5e20);
+      color: #f1f8e9;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      border-radius: 48px 48px 0 0;
+      font-weight: 500;
+    }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    #affirmationDisplay {
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Input focus styles */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #689f38;
+      box-shadow: 0 0 0 2px rgba(104, 159, 56, 0.2);
+    }
+
+    /* Button styles */
+    button {
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Mood tracker buttons */
+    .mood-btn {
+      background: #f1f8e9;
+      border: 1px solid #a5d6a7;
+      font-size: 1.2rem;
+      padding: 10px 16px;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #5d4037;
+    }
+
+    .mood-btn:hover {
+      background: #e8f5e9;
+      border-color: #689f38;
+      transform: scale(1.05);
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .page-banner h1 { font-size: 2rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .header-container { flex-direction: column; }
+      .modal-content { padding: 1.5rem; }
+      .breath-circle { width: 120px; height: 120px; }
+      .breath-circle.active { transform: scale(1.2); }
+    }
+  
+   
+  </style>
+
+
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>🌙 Haven of Calmness</h1>
+      <p>your sanctuary for mental wellness</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="wellness-tools.html" class="active">Wellness Tools</a>
+      <a href="index.html#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>🧘 Wellness Tools 🧘</h1>
+    <p>Free, interactive tools to support your mental wellness journey — anytime, anywhere</p>
+  </div>
+
+  <div class="container">
+    <!-- Breathing Exercises -->
+    <div class="tool-category">
+      <h2 class="category-title">🌬️ Breathing Exercises</h2>
+      <div class="tools-grid">
+        <div class="tool-card" data-tool="breathing">
+          <div class="tool-icon">🎈</div>
+          <h3>Calm Breathing (4-7-8)</h3>
+          <p>Deep relaxation breath pattern to reduce anxiety and stress</p>
+          <span class="tool-tag">3 minutes</span>
+        </div>
+        <div class="tool-card" data-tool="boxbreathing">
+          <div class="tool-icon">⬜</div>
+          <h3>Box Breathing</h3>
+          <p>Equal breathing pattern used for focus and calm</p>
+          <span class="tool-tag">2 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journaling Tools -->
+    <div class="tool-category">
+      <h2 class="category-title">📝 Journaling Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card" data-tool="gratitude">
+          <div class="tool-icon">💛</div>
+          <h3>Gratitude Journal</h3>
+          <p>Write down 3 things you're grateful for today</p>
+          <span class="tool-tag">5 minutes</span>
+        </div>
+        <div class="tool-card" data-tool="brainDump">
+          <div class="tool-icon">🧠</div>
+          <h3>Brain Dump</h3>
+          <p>Clear your mind by writing everything that's worrying you</p>
+          <span class="tool-tag">10 minutes</span>
+        </div>
+        <div class="tool-card" data-tool="affirmations">
+          <div class="tool-icon">⭐</div>
+          <h3>Daily Affirmations</h3>
+          <p>Generate positive affirmations to start your day</p>
+          <span class="tool-tag">2 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grounding Techniques -->
+    <div class="tool-category">
+      <h2 class="category-title">🌍 Grounding Techniques</h2>
+      <div class="tools-grid">
+        <div class="tool-card" data-tool="grounding">
+          <div class="tool-icon">🖐️</div>
+          <h3>5-4-3-2-1 Grounding</h3>
+          <p>For anxiety and panic attacks - brings you to the present moment</p>
+          <span class="tool-tag">3 minutes</span>
+        </div>
+        <div class="tool-card" data-tool="bodyScan">
+          <div class="tool-icon">🧘</div>
+          <h3>Body Scan Meditation</h3>
+          <p>Progressive relaxation from head to toe</p>
+          <span class="tool-tag">5 minutes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mood Tracker -->
+    <div class="tool-category">
+      <h2 class="category-title">📊 Mood Tracker</h2>
+      <div class="tools-grid">
+        <div class="tool-card" data-tool="moodTracker">
+          <div class="tool-icon">😊</div>
+          <h3>Daily Mood Check-in</h3>
+          <p>Track how you're feeling over time</p>
+          <span class="tool-tag">1 minute</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="toolModal" class="modal">
+    <div class="modal-content" id="modalContent">
+      <h3 id="modalTitle">Tool Title</h3>
+      <div id="modalBody">Tool content goes here</div>
+      <button class="close-modal">Close</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>🌙 Haven of Calmness — Your sanctuary for mental wellness</p>
+  <p style="margin-top: 10px;">© 2026 Haven of Calmness | Free tools for everyone | Always here for you</p>
+</footer>
+
+<script>
+// ==================== WELLNESS TOOLS FUNCTIONALITY ====================
+// Modal functionality
+const modal = document.getElementById('toolModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+function openModal(title, content) {
+  modalTitle.textContent = title;
+  modalBody.innerHTML = content;
+  modal.style.display = 'flex';
+}
+
+function closeModal() {
+  modal.style.display = 'none';
+  // Clear any running intervals when modal closes
+  if (window.breathingInterval) clearInterval(window.breathingInterval);
+  if (window.boxInterval) clearInterval(window.boxInterval);
+  if (window.scanInterval) clearInterval(window.scanInterval);
+}
+
+// Close modal event listeners
+document.querySelector('.close-modal').addEventListener('click', closeModal);
+window.addEventListener('click', (e) => {
+  if (e.target === modal) closeModal();
+});
+
+// ==================== BREATHING EXERCISES ====================
+window.startBreathing = function() {
+  // Clear existing interval
+  if (window.breathingInterval) clearInterval(window.breathingInterval);
+  
+  let step = 0;
+  const steps = ['inhale', 'hold', 'exhale'];
+  const instructions = {
+    inhale: { text: '🌬️ Inhale... 4 seconds', detail: 'Breathe in slowly through your nose', active: true },
+    hold: { text: '🫧 Hold... 7 seconds', detail: 'Hold your breath gently', active: false },
+    exhale: { text: '🍃 Exhale... 8 seconds', detail: 'Release slowly through your mouth', active: false }
+  };
+  
+  function updateBreathStep() {
+    const circle = document.getElementById('breathCircle');
+    const instruction = document.getElementById('breathInstruction');
+    const stepText = document.getElementById('breathStep');
+    
+    if (!circle) return;
+    
+    const currentStep = steps[step];
+    const stepInfo = instructions[currentStep];
+    
+    instruction.textContent = stepInfo.text;
+    stepText.textContent = stepInfo.detail;
+    
+    if (stepInfo.active) {
+      circle.classList.add('active');
+    } else {
+      circle.classList.remove('active');
+    }
+  }
+  
+  updateBreathStep();
+  
+  window.breathingInterval = setInterval(() => {
+    step = (step + 1) % 3;
+    updateBreathStep();
+  }, 4000);
+};
+
+// Box Breathing
+window.startBoxBreathing = function() {
+  if (window.boxInterval) clearInterval(window.boxInterval);
+  
+  let step = 0;
+  const boxSteps = ['inhale', 'hold1', 'exhale', 'hold2'];
+  const boxInstructions = {
+    inhale: { text: '🌬️ Inhale... 4', detail: 'Breathe in through your nose', scale: 1.1 },
+    hold1: { text: '🫧 Hold... 4', detail: 'Hold your breath', scale: 1.1 },
+    exhale: { text: '🍃 Exhale... 4', detail: 'Release through your mouth', scale: 1 },
+    hold2: { text: '🫧 Hold... 4', detail: 'Pause before next breath', scale: 1 }
+  };
+  
+  function updateBoxStep() {
+    const instruction = document.getElementById('boxInstruction');
+    const stepText = document.getElementById('boxStep');
+    const circle = document.getElementById('boxCircle');
+    
+    if (!circle) return;
+    
+    const currentStep = boxSteps[step];
+    const stepInfo = boxInstructions[currentStep];
+    
+    instruction.textContent = stepInfo.text;
+    stepText.textContent = stepInfo.detail;
+    circle.style.transform = `scale(${stepInfo.scale})`;
+  }
+  
+  updateBoxStep();
+  
+  window.boxInterval = setInterval(() => {
+    step = (step + 1) % 4;
+    updateBoxStep();
+  }, 4000);
+};
+
+// ==================== JOURNAL FUNCTIONS ====================
+window.saveGratitude = function() {
+  const textarea = document.getElementById('gratitudeInput');
+  if (textarea && textarea.value.trim()) {
+    let gratitudes = JSON.parse(localStorage.getItem('gratitudes') || '[]');
+    gratitudes.unshift({ 
+      text: textarea.value, 
+      date: new Date().toLocaleString() 
+    });
+    // Keep only last 20 entries
+    if (gratitudes.length > 20) gratitudes.pop();
+    localStorage.setItem('gratitudes', JSON.stringify(gratitudes));
+    textarea.value = '';
+    showToast('Gratitude saved! 💛');
+  } else {
+    showToast('Please write something before saving 💛', 'warning');
+  }
+};
+
+window.showSavedGratitude = function() {
+  const gratitudes = JSON.parse(localStorage.getItem('gratitudes') || '[]');
+  const container = document.getElementById('savedGratitude');
+  if (container) {
+    if (gratitudes.length === 0) {
+      container.innerHTML = '<p style="color: #9aa9c1;">✨ No entries yet. Write your first gratitude! ✨</p>';
+    } else {
+      container.innerHTML = '<h4 style="color: #e6b85e; margin-bottom: 10px;">📖 Your Recent Gratitudes</h4><ul class="gratitude-list">' + 
+        gratitudes.slice(0, 10).map(g => 
+          `<li><strong>📅 ${g.date}</strong><br>💚 ${g.text}</li>`
+        ).join('') + '</ul>';
+    }
+  }
+};
+
+window.saveBrainDump = function() {
+  const textarea = document.getElementById('brainDumpInput');
+  if (textarea && textarea.value.trim()) {
+    let brainDumps = JSON.parse(localStorage.getItem('brainDumps') || '[]');
+    brainDumps.unshift({
+      text: textarea.value,
+      date: new Date().toLocaleString()
+    });
+    if (brainDumps.length > 10) brainDumps.pop();
+    localStorage.setItem('brainDumps', JSON.stringify(brainDumps));
+    textarea.value = '';
+    showToast('Mind cleared! 🧘 You can always come back to this.');
+  } else {
+    showToast('Write something to clear your mind first 📝', 'warning');
+  }
+};
+
+// ==================== AFFIRMATIONS ====================
+const affirmationsList = [
+  "✨ I am enough exactly as I am.",
+  "🌱 This feeling will pass.",
+  "💖 I deserve peace and happiness.",
+  "💪 I am stronger than my struggles.",
+  "🛌 I give myself permission to rest without guilt.",
+  "💭 My feelings are valid and important.",
+  "🌟 I am growing every single day.",
+  "💗 I choose to be kind to myself today.",
+  "🌸 I am worthy of love and respect.",
+  "🌙 It's okay to not be okay sometimes.",
+  "🍃 I release what I cannot control.",
+  "💫 I trust my journey, even when I can't see the destination."
+];
+
+window.newAffirmation = function() {
+  const display = document.getElementById('affirmationDisplay');
+  if (display) {
+    const randomIndex = Math.floor(Math.random() * affirmationsList.length);
+    display.textContent = affirmationsList[randomIndex];
+    display.style.animation = 'none';
+    setTimeout(() => { display.style.animation = ''; }, 10);
+  }
+};
+
+// Add animation to affirmation display
+const style = document.createElement('style');
+style.textContent = `
+  #affirmationDisplay {
+    animation: fadeIn 0.5s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+`;
+document.head.appendChild(style);
+
+// ==================== GROUNDING TECHNIQUE ====================
+window.completeGrounding = function() {
+  // Get all input values
+  const see = document.getElementById('see')?.value || 'something beautiful';
+  const touch = document.getElementById('touch')?.value || 'something comforting';
+  const hear = document.getElementById('hear')?.value || 'something peaceful';
+  const smell = document.getElementById('smell')?.value || 'something fresh';
+  const taste = document.getElementById('taste')?.value || 'something soothing';
+  
+  const summary = `
+    You are present in this moment.
+    You can see: ${see}
+    You can feel: ${touch}
+    You can hear: ${hear}
+    You can smell: ${smell}
+    You can taste: ${taste}
+    
+    You are safe. You are here. 💚
+  `;
+  
+  showToast('✨ You are grounded in the present moment! ✨');
+  
+  // Optionally save grounding exercise
+  let groundingHistory = JSON.parse(localStorage.getItem('groundingHistory') || '[]');
+  groundingHistory.unshift({ date: new Date().toLocaleString(), see, touch, hear, smell, taste });
+  if (groundingHistory.length > 10) groundingHistory.pop();
+  localStorage.setItem('groundingHistory', JSON.stringify(groundingHistory));
+  
+  // Clear inputs
+  ['see', 'touch', 'hear', 'smell', 'taste'].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) input.value = '';
+  });
+};
+
+// ==================== BODY SCAN MEDITATION ====================
+window.startBodyScan = function() {
+  if (window.scanInterval) clearInterval(window.scanInterval);
+  
+  let step = 0;
+  const scanParts = [
+    '🦶 Feet and ankles - feel the connection to the ground',
+    '🦵 Legs and knees - releasing any tension',
+    '🍑 Hips and pelvis - softening this area',
+    '🫃 Belly and lower back - breathing into this space',
+    '💓 Chest and heart - feeling your heartbeat',
+    '✋ Arms and hands - relaxing from shoulders to fingertips',
+    '🫀 Shoulders and neck - letting go of stress',
+    '🦷 Jaw and face - unclenching your jaw',
+    '👀 Eyes and forehead - softening your gaze',
+    '🌬️ Whole body breathing - feeling the breath move through you'
+  ];
+  
+  const stepElement = document.getElementById('scanStep');
+  const startBtn = document.getElementById('startScanBtn');
+  
+  function updateScanStep() {
+    if (stepElement && step < scanParts.length) {
+      stepElement.innerHTML = `📍 ${scanParts[step]}<br><span style="font-size: 0.8rem;">⏱️ 30 seconds...</span>`;
+    }
+  }
+  
+  if (startBtn) {
+    startBtn.disabled = true;
+    startBtn.textContent = 'Meditation in Progress...';
+  }
+  
+  updateScanStep();
+  
+  window.scanInterval = setInterval(() => {
+    step++;
+    if (step < scanParts.length) {
+      updateScanStep();
+    } else {
+      clearInterval(window.scanInterval);
+      if (stepElement) {
+        stepElement.innerHTML = '✨ Body scan complete. Take a deep breath. You are present. ✨';
+      }
+      if (startBtn) {
+        startBtn.disabled = false;
+        startBtn.textContent = 'Start 5-Minute Body Scan';
+      }
+      showToast('Body scan complete! How do you feel? 🧘');
+    }
+  }, 30000);
+};
+
+// ==================== MOOD TRACKER ====================
+window.logMood = function(mood) {
+  let moods = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+  const moodEntry = {
+    mood: mood,
+    date: new Date().toLocaleString(),
+    timestamp: Date.now()
+  };
+  moods.unshift(moodEntry);
+  // Keep only last 30 entries
+  if (moods.length > 30) moods.pop();
+  localStorage.setItem('moodHistory', JSON.stringify(moods));
+  showToast(`Mood logged: ${mood} 💚`);
+};
+
+window.showMoodHistory = function() {
+  const moods = JSON.parse(localStorage.getItem('moodHistory') || '[]');
+  const container = document.getElementById('moodHistory');
+  if (container) {
+    if (moods.length === 0) {
+      container.innerHTML = '<p style="color: #9aa9c1;">📊 No moods logged yet. Check in with yourself!</p>';
+    } else {
+      // Group by date for better visualization
+      const last7Days = moods.slice(0, 7);
+      container.innerHTML = `
+        <h4 style="color: #e6b85e; margin-bottom: 10px;">📈 Your Recent Moods (Last 7 entries)</h4>
+        <ul class="gratitude-list">
+          ${last7Days.map(m => {
+            let emoji = '';
+            if (m.mood.includes('Amazing')) emoji = '😊';
+            else if (m.mood.includes('Calm')) emoji = '😌';
+            else if (m.mood.includes('Okay')) emoji = '😐';
+            else if (m.mood.includes('Low')) emoji = '😔';
+            else if (m.mood.includes('Anxious')) emoji = '😰';
+            return `<li><strong>${m.date}</strong><br>${emoji} ${m.mood}</li>`;
+          }).join('')}
+        </ul>
+        <button onclick="clearMoodHistory()" style="background: transparent; border: 1px solid #e6b85e; color: #e6b85e; padding: 5px 10px; border-radius: 20px; margin-top: 10px; cursor: pointer; font-size: 0.7rem;">Clear History</button>
+      `;
+    }
+  }
+};
+
+window.clearMoodHistory = function() {
+  if (confirm('Are you sure you want to clear your mood history? This cannot be undone.')) {
+    localStorage.removeItem('moodHistory');
+    showToast('Mood history cleared. Fresh start! 🌱');
+    document.getElementById('moodHistory').innerHTML = '<p style="color: #9aa9c1;">📊 History cleared. Start tracking your moods!</p>';
+  }
+};
+
+// ==================== TOAST NOTIFICATION SYSTEM ====================
+function showToast(message, type = 'success') {
+  // Remove existing toast
+  const existingToast = document.querySelector('.toast-notification');
+  if (existingToast) existingToast.remove();
+  
+  const toast = document.createElement('div');
+  toast.className = 'toast-notification';
+  toast.innerHTML = message;
+  toast.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: ${type === 'success' ? '#e6b85e' : '#e07a5f'};
+    color: #1a1f2e;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-weight: 600;
+    z-index: 2000;
+    animation: slideUp 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    font-size: 0.9rem;
+    text-align: center;
+    max-width: 80%;
+  `;
+  
+  document.body.appendChild(toast);
+  
+  setTimeout(() => {
+    toast.style.animation = 'fadeOut 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// Add animation styles
+const toastStyles = document.createElement('style');
+toastStyles.textContent = `
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+  }
+  @keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+`;
+document.head.appendChild(toastStyles);
+
+// ==================== TOOL CONTENT GENERATORS ====================
+function getBreathingContent() {
+  return `
+    <div class="breathing-area">
+      <p>🌬️ Follow the circle. Inhale for 4 seconds, hold for 7, exhale for 8.</p>
+      <div id="breathCircle" class="breath-circle">
+        <span class="breath-text" id="breathInstruction">🌬️ Ready</span>
+      </div>
+      <button onclick="startBreathing()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; margin-top: 1rem; cursor: pointer; font-weight: bold;">Start Breathing</button>
+      <p id="breathStep" style="margin-top: 1rem; color: #b8c7e7;"></p>
+    </div>
+  `;
+}
+
+function getBoxBreathingContent() {
+  return `
+    <div class="breathing-area">
+      <p>⬜ Inhale (4) → Hold (4) → Exhale (4) → Hold (4)</p>
+      <div id="boxCircle" class="breath-circle" style="border-radius: 20px;">
+        <span class="breath-text" id="boxInstruction">⬜ Ready</span>
+      </div>
+      <button onclick="startBoxBreathing()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; margin-top: 1rem; cursor: pointer; font-weight: bold;">Start Box Breathing</button>
+      <p id="boxStep" style="margin-top: 1rem; color: #b8c7e7;"></p>
+    </div>
+  `;
+}
+
+function getGratitudeContent() {
+  return `
+    <div class="journal-area">
+      <p>💛 Write down 3 things you're grateful for today:</p>
+      <textarea id="gratitudeInput" rows="5" placeholder="1. ...\n2. ...\n3. ..." style="width: 100%; padding: 12px; border-radius: 20px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: #d4dcec; font-family: inherit;"></textarea>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button onclick="saveGratitude()" style="background: #e6b85e; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: bold;">💾 Save Entry</button>
+        <button onclick="showSavedGratitude()" style="background: transparent; border: 1px solid #e6b85e; color: #e6b85e; padding: 10px 20px; border-radius: 30px; cursor: pointer;">📖 Show My Gratitudes</button>
+      </div>
+      <div id="savedGratitude" style="margin-top: 1rem;"></div>
+    </div>
+  `;
+}
+
+function getBrainDumpContent() {
+  return `
+    <div class="journal-area">
+      <p>🧠 Write down everything on your mind. Don't organize, just release.</p>
+      <textarea id="brainDumpInput" rows="8" placeholder="I'm worried about...\nI feel...\nI need to..." style="width: 100%; padding: 12px; border-radius: 20px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: #d4dcec; font-family: inherit;"></textarea>
+      <button onclick="saveBrainDump()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; font-weight: bold; width: 100%;">🗑️ Clear My Mind</button>
+      <p style="margin-top: 1rem; font-size: 0.8rem; text-align: center;">💡 Your thoughts are safe. This stays on your device.</p>
+    </div>
+  `;
+}
+
+function getAffirmationsContent() {
+  return `
+    <div style="text-align: center;">
+      <div id="affirmationDisplay" style="font-size: 1.5rem; padding: 2rem; background: rgba(230,184,94,0.1); border-radius: 28px; margin: 1rem 0; font-style: italic;">
+        ${affirmationsList[0]}
+      </div>
+      <button onclick="newAffirmation()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; font-weight: bold;">✨ New Affirmation ✨</button>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: #9aa9c1;">Tap the button for a daily dose of encouragement</p>
+    </div>
+  `;
+}
+
+function getGroundingContent() {
+  return `
+    <div>
+      <p style="text-align: center; margin-bottom: 1rem;">🌍 <strong>5-4-3-2-1 Grounding Technique</strong> 🌍</p>
+      <p>This exercise helps bring you back to the present moment during anxiety or panic.</p>
+      <div style="margin: 1rem 0;">
+        <p><strong>5</strong> things you can SEE:</p>
+        <input type="text" id="see" placeholder="e.g., blue sky, a plant..." style="width: 100%; padding: 10px; margin-bottom: 12px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: white; border-radius: 12px;">
+        <p><strong>4</strong> things you can TOUCH:</p>
+        <input type="text" id="touch" placeholder="e.g., soft blanket, table..." style="width: 100%; padding: 10px; margin-bottom: 12px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: white; border-radius: 12px;">
+        <p><strong>3</strong> things you can HEAR:</p>
+        <input type="text" id="hear" placeholder="e.g., birds, fan noise..." style="width: 100%; padding: 10px; margin-bottom: 12px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: white; border-radius: 12px;">
+        <p><strong>2</strong> things you can SMELL:</p>
+        <input type="text" id="smell" placeholder="e.g., coffee, fresh air..." style="width: 100%; padding: 10px; margin-bottom: 12px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: white; border-radius: 12px;">
+        <p><strong>1</strong> thing you can TASTE:</p>
+        <input type="text" id="taste" placeholder="e.g., water, mint..." style="width: 100%; padding: 10px; margin-bottom: 12px; background: rgba(15,23,36,0.8); border: 1px solid rgba(230,184,94,0.3); color: white; border-radius: 12px;">
+      </div>
+      <button onclick="completeGrounding()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; width: 100%; font-weight: bold;">🌿 I feel more grounded 🌿</button>
+    </div>
+  `;
+}
+
+function getBodyScanContent() {
+  return `
+    <div>
+      <p>🧘 Close your eyes and bring awareness to each part of your body.</p>
+      <div style="margin: 1rem 0; text-align: center;">
+        <p style="font-size: 0.9rem;">🦶 Feet → 🦵 Legs → 🍑 Hips → 🫃 Belly → 💓 Chest → ✋ Arms → ✋ Hands → 🫀 Shoulders → 🦷 Jaw → 👀 Eyes → 🌬️ Breath</p>
+      </div>
+      <button id="startScanBtn" onclick="startBodyScan()" style="background: #e6b85e; border: none; padding: 12px 24px; border-radius: 30px; cursor: pointer; width: 100%; font-weight: bold;">🧘 Start 5-Minute Body Scan</button>
+      <p id="scanStep" style="margin-top: 1rem; text-align: center; color: #e6b85e;"></p>
+    </div>
+  `;
+}
+
+function getMoodTrackerContent() {
+  return `
+    <div>
+      <p>📊 How are you feeling right now?</p>
+      <div style="display: flex; gap: 10px; justify-content: center; margin: 1.5rem 0; flex-wrap: wrap;">
+        <button onclick="logMood('😊 Amazing')" style="background: #2a3248; border: none; font-size: 1.2rem; padding: 12px 16px; border-radius: 60px; cursor: pointer; transition: all 0.2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">😊 Amazing</button>
+        <button onclick="logMood('😌 Calm')" style="background: #2a3248; border: none; font-size: 1.2rem; padding: 12px 16px; border-radius: 60px; cursor: pointer; transition: all 0.2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">😌 Calm</button>
+        <button onclick="logMood('😐 Okay')" style="background: #2a3248; border: none; font-size: 1.2rem; padding: 12px 16px; border-radius: 60px; cursor: pointer; transition: all 0.2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">😐 Okay</button>
+        <button onclick="logMood('😔 Low')" style="background: #2a3248; border: none; font-size: 1.2rem; padding: 12px 16px; border-radius: 60px; cursor: pointer; transition: all 0.2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">😔 Low</button>
+        <button onclick="logMood('😰 Anxious')" style="background: #2a3248; border: none; font-size: 1.2rem; padding: 12px 16px; border-radius: 60px; cursor: pointer; transition: all 0.2s;" onmouseenter="this.style.transform='scale(1.05)'" onmouseleave="this.style.transform='scale(1)'">😰 Anxious</button>
+      </div>
+      <div id="moodHistory" style="margin-top: 1rem;"></div>
+      <button onclick="showMoodHistory()" style="background: transparent; border: 1px solid #e6b85e; color: #e6b85e; padding: 10px 20px; border-radius: 30px; cursor: pointer; width: 100%; margin-top: 10px;">📈 Show My Mood History</button>
+    </div>
+  `;
+}
+
+// ==================== TOOL CONTENT MAPPING ====================
+const toolContentMap = {
+  breathing: { title: "🌬️ Calm Breathing (4-7-8)", content: getBreathingContent() },
+  boxbreathing: { title: "⬜ Box Breathing", content: getBoxBreathingContent() },
+  gratitude: { title: "💛 Gratitude Journal", content: getGratitudeContent() },
+  brainDump: { title: "🧠 Brain Dump", content: getBrainDumpContent() },
+  affirmations: { title: "⭐ Daily Affirmations", content: getAffirmationsContent() },
+  grounding: { title: "🖐️ 5-4-3-2-1 Grounding", content: getGroundingContent() },
+  bodyScan: { title: "🧘 Body Scan Meditation", content: getBodyScanContent() },
+  moodTracker: { title: "📊 Daily Mood Tracker", content: getMoodTrackerContent() }
+};
+
+// ==================== ADD CLICK HANDLERS TO TOOL CARDS ====================
+document.querySelectorAll('.tool-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const tool = card.getAttribute('data-tool');
+    if (toolContentMap[tool]) {
+      openModal(toolContentMap[tool].title, toolContentMap[tool].content);
+    }
+  });
+});
+
+// ==================== WELCOME TOAST ====================
+setTimeout(() => {
+  showToast('Welcome to Wellness Tools! Tap any card to begin 🧘', 'success');
+}, 1000);
+// ==================== MAKE RESOURCES BUTTON FUNCTIONAL ====================
+(function() {
+  // Function to navigate to Resources page
+  function goToResourcesPage(e) {
+    e.preventDefault();
+    window.location.href = 'resources.html';
+  }
+  
+  // 1. Make the "Resources" navigation link work
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    if (link.textContent.trim() === 'Resources' || 
+        link.textContent.trim() === 'resources') {
+      link.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 2. Make any button or link that says "Resources" or "Guided Tools" work
+  const allElements = document.querySelectorAll('a, button, .btn, .btn-secondary, .btn-primary');
+  allElements.forEach(element => {
+    const text = element.textContent.trim();
+    if (text === 'Resources' || 
+        text === 'Guided Tools' ||
+        text === 'Guided Tools →' ||
+        text === 'Explore Resources' ||
+        text.includes('Resources') && text.length < 30) {
+      element.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 3. Specifically target the secondary button (Guided Tools)
+  const secondaryBtn = document.querySelector('.btn-secondary');
+  if (secondaryBtn && secondaryBtn.textContent.includes('Guided')) {
+    secondaryBtn.addEventListener('click', goToResourcesPage);
+  }
+  
+  // 4. Target any resource-related buttons (if you add them later)
+  const resourceBtns = document.querySelectorAll('.resource-btn, [data-page="resources"]');
+  resourceBtns.forEach(btn => {
+    btn.addEventListener('click', goToResourcesPage);
+  });
+  
+  console.log('✅ Resources button is now functional!');
+})();
+
+</script>
+</body>
+</html>

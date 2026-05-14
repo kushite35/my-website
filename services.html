@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Our Services | Haven of Calmness</title>
+  <style>
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      /* Local background image - REPLACE 'services-bg.jpg' with your actual filename */
+      background-image: url("mountain.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #2e3b2c;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Add a nature-inspired overlay for text readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(46, 125, 50, 0.75), 
+        rgba(85, 139, 47, 0.7), 
+        rgba(121, 85, 72, 0.65));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ensure all content stays above the overlay */
+    header, main, footer, .container, .page-banner, 
+    .service-category, .services-grid, .pricing-section, 
+    .support-section, .contact-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Nature color palette - earth tones, forest greens, sky blues */
+    :root {
+      --forest-green: #2e7d32;
+      --sage-green: #6b8e23;
+      --olive-green: #558b2f;
+      --moss-green: #689f38;
+      --earth-brown: #795548;
+      --clay-brown: #8d6e63;
+      --sky-blue: #4fc3f7;
+      --stone-gray: #9e9e9e;
+      --warm-sand: #d7ccc8;
+      --leaf-green: #43a047;
+      --bg-light: #f1f8e9;
+      --bg-warm: #fff8e1;
+      --bg-card: rgba(255, 255, 245, 0.96);
+      --text-primary: #2e3b2c;
+      --text-secondary: #5d4037;
+      --border-glow: rgba(46, 125, 50, 0.25);
+      --shadow-glow: 0 12px 28px rgba(46, 125, 50, 0.1);
+      --radius-card: 32px;
+      --glow-effect: 0 6px 14px rgba(46, 125, 50, 0.15);
+    }
+
+    /* Header - earthy and natural */
+    header {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      border-bottom: 2px solid #a5d6a7;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.9rem;
+      color: #558b2f;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5d4037;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    nav a:hover, nav a.active {
+      border-bottom-color: #689f38;
+      color: #2e7d32;
+    }
+
+    /* Page Banner - nature inspired */
+    .page-banner {
+      background: linear-gradient(125deg, #e8f5e9 0%, #c8e6c9 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 20px rgba(46, 125, 50, 0.06);
+    }
+
+    .page-banner h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .page-banner p {
+      font-size: 1.2rem;
+      color: #5d4037;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.8rem;
+    }
+
+    /* Service Categories */
+    .service-category {
+      margin-bottom: 4rem;
+    }
+
+    .category-title {
+      font-size: 2rem;
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #a5d6a7;
+      display: inline-block;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Service Card - natural and earthy */
+    .service-card {
+      background: rgba(255, 255, 245, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(104, 159, 56, 0.25);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #689f38;
+      box-shadow: 0 20px 35px -12px rgba(46, 125, 50, 0.2);
+      background: #ffffff;
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      color: #2e7d32;
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: #5d4037;
+      margin-bottom: 1.2rem;
+      line-height: 1.6;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    .feature-list li {
+      padding: 0.4rem 0;
+      color: #5d4037;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-list li::before {
+      content: "🌿";
+      color: #689f38;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .book-btn {
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+      width: 100%;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(46, 125, 50, 0.25);
+    }
+
+    .book-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(46, 125, 50, 0.35);
+      background: linear-gradient(135deg, #1b5e20, #33691e);
+    }
+
+    /* Pricing Section - nature inspired */
+    .pricing-section {
+      background: linear-gradient(120deg, #f1f8e9, #e8f5e9);
+      border-radius: 48px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .pricing-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      width: 280px;
+      border: 1px solid #a5d6a7;
+      transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .pricing-card:hover {
+      transform: scale(1.02);
+      border-color: #689f38;
+      box-shadow: 0 10px 25px rgba(46, 125, 50, 0.12);
+    }
+
+    .pricing-card h3 {
+      color: #2e7d32;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #558b2f;
+      margin: 1rem 0;
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: #5d4037;
+    }
+
+    .pricing-card ul {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .pricing-card ul li {
+      padding: 0.4rem 0;
+      color: #5d4037;
+    }
+
+    /* Contact Section - natural */
+    .contact-section {
+      background: white;
+      border-radius: 48px;
+      padding: 2.5rem;
+      text-align: center;
+      margin-top: 2rem;
+      box-shadow: var(--shadow-glow);
+      border: 1px solid #a5d6a7;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .contact-item {
+      background: #f1f8e9;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    /* Support Section - free and natural */
+    .support-section {
+      background: linear-gradient(120deg, #f1f8e9, #e8f5e9);
+      border-radius: 48px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      border: 1px solid #a5d6a7;
+    }
+
+    .support-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .support-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem;
+      width: 280px;
+      border: 1px solid #a5d6a7;
+      transition: 0.2s;
+    }
+
+    .support-card:hover {
+      transform: translateY(-5px);
+      border-color: #689f38;
+      box-shadow: 0 10px 25px rgba(46, 125, 50, 0.1);
+    }
+
+    .support-card h3 {
+      color: #2e7d32;
+      font-size: 1.3rem;
+      margin: 1rem 0;
+    }
+
+    .support-card p {
+      color: #5d4037;
+    }
+
+    .support-card .free-badge {
+      display: inline-block;
+      background: #2e7d32;
+      color: white;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-top: 0.8rem;
+    }
+
+    /* Footer - earthy green */
+    footer {
+      background: linear-gradient(110deg, #2e7d32, #1b5e20);
+      color: #f1f8e9;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      border-radius: 48px 48px 0 0;
+      font-weight: 500;
+    }
+
+    /* Modal - natural */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      border: 2px solid #689f38;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-content h3 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .modal-content p {
+      color: #5d4037;
+      margin-bottom: 1.5rem;
+    }
+
+    .close-modal {
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-modal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .page-banner h1 { font-size: 2rem; }
+      .category-title { font-size: 1.6rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .header-container { flex-direction: column; }
+      .pricing-grid { flex-direction: column; align-items: center; }
+      .support-grid { flex-direction: column; align-items: center; }
+    }
+  
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>🌙 Haven of Calmness</h1>
+      <p>your sanctuary for mental wellness</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="index.html#wellness-tools">Wellness tools</a>
+      <a href="index.html#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>✨ Our Services ✨</h1>
+    <p>Compassionate, professional support tailored to your unique journey toward mental wellness</p>
+  </div>
+
+  <div class="container">
+    <!-- Individual Therapy -->
+    <div class="service-category">
+      <h2 class="category-title">🧘 Individual Therapy</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌱</div>
+          <h3>One-on-One Sessions</h3>
+          <p>Personalized therapy in a safe, confidential space. Work through anxiety, depression, trauma, and life transitions.</p>
+          <ul class="feature-list">
+            <li>50-minute sessions</li>
+            <li>Evidence-based approaches</li>
+            <li>Flexible scheduling</li>
+          </ul>
+          <button class="book-btn" data-service="Individual Therapy">Book Consultation →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💭</div>
+          <h3>Cognitive Behavioral Therapy</h3>
+          <p>Identify and reshape thought patterns that hold you back. Practical tools for lasting change.</p>
+          <ul class="feature-list">
+            <li>Structured 8-12 week program</li>
+            <li>Homework & worksheets included</li>
+            <li>Progress tracking</li>
+          </ul>
+          <button class="book-btn" data-service="CBT Therapy">Learn More →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group Support -->
+    <div class="service-category">
+      <h2 class="category-title">👥 Group Support</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🫂</div>
+          <h3>Anxiety Support Circle</h3>
+          <p>Weekly group sessions where you can share experiences and learn coping strategies together.</p>
+          <ul class="feature-list">
+            <li>Wednesday 6pm - 7:30pm</li>
+            <li>Free & anonymous participation</li>
+            <li>Facilitated by licensed therapists</li>
+          </ul>
+          <button class="book-btn" data-service="Anxiety Support Circle">Join Group →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💖</div>
+          <h3>Grief & Loss Circle</h3>
+          <p>A compassionate space to process loss, share memories, and find healing with others who understand.</p>
+          <ul class="feature-list">
+            <li>Friday 5pm - 6:30pm</li>
+            <li>8-week closed group</li>
+            <li>Resource materials provided</li>
+          </ul>
+          <button class="book-btn" data-service="Grief Support Circle">Register →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mindfulness & Wellness -->
+    <div class="service-category">
+      <h2 class="category-title">🧘‍♀️ Mindfulness Programs</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌸</div>
+          <h3>Guided Meditation</h3>
+          <p>Daily live and recorded meditation sessions for stress reduction and inner peace.</p>
+          <ul class="feature-list">
+            <li>15-30 minute sessions</li>
+            <li>Morning & evening options</li>
+            <li>Downloadable audio</li>
+          </ul>
+          <button class="book-btn" data-service="Guided Meditation">Start Free Trial →</button>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <h3>Mindfulness-Based Stress Reduction</h3>
+          <p>An 8-week evidence-based program combining meditation, body awareness, and yoga.</p>
+          <ul class="feature-list">
+            <li>Weekly 2-hour classes</li>
+            <li>Includes workbook + audio</li>
+            <li>All levels welcome</li>
+          </ul>
+          <button class="book-btn" data-service="MBSR Program">Enroll Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Support Section - Free & Accessible -->
+<div class="pricing-section">
+    <h2 style="color: #e6b85e; margin-bottom: 1rem;">🌿 Free & Accessible Support</h2>
+    <p style="color: #b8c7e7;">Everyone deserves mental wellness support — at no cost. We're here for you.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>💬 Peer Support Chat</h3>
+        <div class="price" style="color: #e6b85e; font-size: 1.8rem;">Free</div>
+        <ul>
+          <li>✓ 24/7 anonymous chat</li>
+          <li>✓ Trained peer supporters</li>
+          <li>✓ No registration needed</li>
+          <li>✓ Available on WhatsApp</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <h3>🎧 Guided Audio Sessions</h3>
+        <div class="price" style="color: #e6b85e; font-size: 1.8rem;">Free</div>
+        <ul>
+          <li>✓ Meditation & breathing exercises</li>
+          <li>✓ Sleep stories & relaxation</li>
+          <li>✓ Downloadable resources</li>
+          <li>✓ New content weekly</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <h3>👥 Community Circles</h3>
+        <div class="price" style="color: #e6b85e; font-size: 1.8rem;">Free</div>
+        <ul>
+          <li>✓ Weekly virtual support groups</li>
+          <li>✓ Facilitated by volunteers</li>
+          <li>✓ Safe & confidential space</li>
+          <li>✓ Everyone welcome</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Additional Free Resources Section -->
+  <div class="contact-section" style="margin-top: 2rem;">
+    <h3 style="color: #e6b85e; margin-bottom: 1rem;">📚 Free Mental Wellness Resources</h3>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1rem;">
+      <div style="background: rgba(15, 23, 36, 0.6); padding: 1rem 1.5rem; border-radius: 60px;">
+        📖 <strong>Self-Care Workbook</strong> - Download PDF
+      </div>
+      <div style="background: rgba(15, 23, 36, 0.6); padding: 1rem 1.5rem; border-radius: 60px;">
+        🎵 <strong>Calming Playlist</strong> - Stream free
+      </div>
+      <div style="background: rgba(15, 23, 36, 0.6); padding: 1rem 1.5rem; border-radius: 60px;">
+        📞 <strong>Crisis Helpline</strong> - 24/7 Support
+      </div>
+      <div style="background: rgba(15, 23, 36, 0.6); padding: 1rem 1.5rem; border-radius: 60px;">
+        💙 <strong>Daily Affirmations</strong> - Sign up free
+      </div>
+    </div>
+  </div>
+
+    <!-- Contact / Crisis Support -->
+    <div class="contact-section">
+      <h3 style="color: #e6b85e; margin-bottom: 0.5rem;">📞 Need Immediate Support?</h3>
+      <p style="color: #b8c7e7;">Crisis support available 24/7 — You are never alone</p>
+      <div class="contact-info">
+        <div class="contact-item">📱 Crisis Helpline: 0768902641</div>
+        <div class="contact-item">🇰🇪 Kenya Red Cross: 1199</div>
+        <div class="contact-item">✉️ care@havenofcalmness.com</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p> Haven of Calmness — Your sanctuary for mental wellness</p>
+  <p style="margin-top: 10px;">© 2026 Haven of Calmness | Confidential & compassionate | 24/7 Support Available</p>
+</footer>
+
+<!-- Modal Popup -->
+<div id="bookingModal" class="modal">
+  <div class="modal-content">
+    <h3> Booking Request</h3>
+    <p>Thank you for your interest in <strong id="selectedService"></strong>!</p>
+    <p>Please call us at <strong style="color:#e6b85e;">0768902641</strong> or email <strong style="color:#e6b85e;">care@havenofcalmness.com</strong> to schedule your session.</p>
+    <p> A caring coordinator will respond within 2 hours.</p>
+    <button class="close-modal">Close</button>
+  </div>
+</div>
+
+<script>
+  // Make all service buttons functional
+  const modal = document.getElementById('bookingModal');
+  const selectedServiceSpan = document.getElementById('selectedService');
+  const closeModalBtn = document.querySelector('.close-modal');
+  
+  // Get all book buttons
+  const bookButtons = document.querySelectorAll('.book-btn');
+  
+  bookButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      const serviceName = this.getAttribute('data-service');
+      selectedServiceSpan.textContent = serviceName;
+      modal.style.display = 'flex';
+    });
+  });
+  
+  // Close modal
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', function() {
+      modal.style.display = 'none';
+    });
+  }
+  
+  // Close modal when clicking outside
+  window.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+  
+  // Make navigation links work (if from services.html to index.html sections)
+  const navLinkToHome = document.querySelectorAll('nav a');
+  navLinkToHome.forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href && href.includes('index.html#')) {
+        e.preventDefault();
+        window.location.href = href;
+      }
+    });
+  });
+  
+  // Smooth scroll for any anchor links within the page
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+  
+// ==================== MAKE WELLNESS TOOLS BUTTON FUNCTIONAL ====================
+(function() {
+  // Function to navigate to Wellness Tools page
+  function goToWellnessTools(e) {
+    e.preventDefault();
+    window.location.href = 'wellness-tools.html';
+  }
+  
+  // 1. Make the "Wellness Tools" navigation link work
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    if (link.textContent.trim() === 'Wellness tools' || 
+        link.textContent.trim() === 'Wellness Tools') {
+      link.addEventListener('click', goToWellnessTools);
+    }
+  });
+  
+  // 2. Make any button or link that says "Wellness Tools" work
+  const allElements = document.querySelectorAll('a, button, .btn, .tool-link');
+  allElements.forEach(element => {
+    const text = element.textContent.trim();
+    if (text === 'Wellness tools' || 
+        text === 'Wellness Tools' || 
+        text.includes('Wellness Tools')) {
+      element.addEventListener('click', goToWellnessTools);
+    }
+  });
+  
+  // 3. If you have a specific wellness tools button (add this if you create one)
+  const wellnessBtn = document.querySelector('.wellness-btn');
+  if (wellnessBtn) {
+    wellnessBtn.addEventListener('click', goToWellnessTools);
+  }
+  
+  console.log('Wellness Tools button is now functional! 🧘');
+})();
+// ==================== MAKE RESOURCES BUTTON FUNCTIONAL ====================
+(function() {
+  // Function to navigate to Resources page
+  function goToResourcesPage(e) {
+    e.preventDefault();
+    window.location.href = 'resources.html';
+  }
+  
+  // 1. Make the "Resources" navigation link work
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    if (link.textContent.trim() === 'Resources' || 
+        link.textContent.trim() === 'resources') {
+      link.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 2. Make any button or link that says "Resources" or "Guided Tools" work
+  const allElements = document.querySelectorAll('a, button, .btn, .btn-secondary, .btn-primary');
+  allElements.forEach(element => {
+    const text = element.textContent.trim();
+    if (text === 'Resources' || 
+        text === 'Guided Tools' ||
+        text === 'Guided Tools →' ||
+        text === 'Explore Resources' ||
+        text.includes('Resources') && text.length < 30) {
+      element.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 3. Specifically target the secondary button (Guided Tools)
+  const secondaryBtn = document.querySelector('.btn-secondary');
+  if (secondaryBtn && secondaryBtn.textContent.includes('Guided')) {
+    secondaryBtn.addEventListener('click', goToResourcesPage);
+  }
+  
+  // 4. Target any resource-related buttons (if you add them later)
+  const resourceBtns = document.querySelectorAll('.resource-btn, [data-page="resources"]');
+  resourceBtns.forEach(btn => {
+    btn.addEventListener('click', goToResourcesPage);
+  });
+  
+  console.log('✅ Resources button is now functional!');
+})();
+
+</script>
+</body>
+</html>

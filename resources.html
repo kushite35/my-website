@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Resources | Haven of Calmness</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      /* Local background image - REPLACE 'resources-bg.jpg' with your actual filename */
+      background-image: url("river.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #2e3b2c;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Add a warm, nature-inspired overlay for text readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, 
+        rgba(46, 125, 50, 0.7), 
+        rgba(85, 139, 47, 0.65), 
+        rgba(121, 85, 72, 0.6));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ensure all content stays above the overlay */
+    header, main, footer, .container, .page-banner, 
+    .resource-category, .resources-grid, .crisis-section,
+    .resource-card, .modal {
+      position: relative;
+      z-index: 1;
+    }
+    /* Nature color palette */
+    :root {
+      --forest-green: #2e7d32;
+      --sage-green: #6b8e23;
+      --olive-green: #558b2f;
+      --moss-green: #689f38;
+      --earth-brown: #795548;
+      --clay-brown: #8d6e63;
+      --sky-blue: #4fc3f7;
+      --warm-sand: #d7ccc8;
+      --leaf-green: #43a047;
+      --bg-light: #f1f8e9;
+      --bg-card: rgba(255, 255, 245, 0.96);
+      --text-primary: #2e3b2c;
+      --text-secondary: #5d4037;
+      --border-glow: rgba(46, 125, 50, 0.25);
+      --shadow-glow: 0 12px 28px rgba(46, 125, 50, 0.1);
+      --radius-card: 32px;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 245, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      border-bottom: 2px solid #a5d6a7;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.9rem;
+      color: #558b2f;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5d4037;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    nav a:hover, nav a.active {
+      border-bottom-color: #689f38;
+      color: #2e7d32;
+    }
+
+    /* Page Banner */
+    .page-banner {
+      background: linear-gradient(125deg, #e8f5e9 0%, #c8e6c9 100%);
+      padding: 3rem 2rem;
+      text-align: center;
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 2rem;
+    }
+
+    .page-banner h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #2e7d32, #558b2f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .page-banner p {
+      font-size: 1.2rem;
+      color: #5d4037;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 0 1.8rem;
+    }
+
+    /* Resource Categories */
+    .resource-category {
+      margin-bottom: 3rem;
+    }
+
+    .category-title {
+      font-size: 1.8rem;
+      color: #2e7d32;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #a5d6a7;
+      display: inline-block;
+    }
+
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Resource Card */
+    .resource-card {
+      background: rgba(255, 255, 245, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(104, 159, 56, 0.25);
+      cursor: pointer;
+    }
+
+    .resource-card:hover {
+      transform: translateY(-5px);
+      border-color: #689f38;
+      box-shadow: 0 20px 35px -12px rgba(46, 125, 50, 0.2);
+      background: #ffffff;
+    }
+
+    .resource-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .resource-card h3 {
+      font-size: 1.4rem;
+      color: #2e7d32;
+      margin-bottom: 0.5rem;
+    }
+
+    .resource-card p {
+      color: #5d4037;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .resource-tag {
+      display: inline-block;
+      background: rgba(46, 125, 50, 0.12);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    .download-btn, .read-btn, .watch-btn {
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      color: white;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+      width: 100%;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .download-btn:hover, .read-btn:hover, .watch-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    }
+
+    /* Crisis Section */
+    .crisis-section {
+      background: linear-gradient(120deg, #fef5e7, #fff8e1);
+      border-radius: 48px;
+      padding: 2.5rem;
+      margin-top: 2rem;
+      text-align: center;
+      border: 1px solid #f1c40f;
+    }
+
+    .crisis-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .crisis-btn {
+      background: #e67e22;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .crisis-btn:hover {
+      background: #d35400;
+      transform: translateY(-2px);
+    }
+
+    .crisis-btn.secondary {
+      background: #f1c40f;
+      color: #5d4037;
+    }
+
+    .crisis-btn.secondary:hover {
+      background: #e67e22;
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      border: 2px solid #689f38;
+    }
+
+    .modal-content h3 {
+      color: #2e7d32;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .modal-content p {
+      color: #5d4037;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .modal-content ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+      color: #5d4037;
+    }
+
+    .modal-content li {
+      margin: 0.5rem 0;
+    }
+
+    .close-modal {
+      background: linear-gradient(135deg, #2e7d32, #558b2f);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(110deg, #2e7d32, #1b5e20);
+      color: #f1f8e9;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      border-radius: 48px 48px 0 0;
+      font-weight: 500;
+    }
+
+    @media (max-width: 700px) {
+      .page-banner h1 { font-size: 2rem; }
+      .resources-grid { grid-template-columns: 1fr; }
+      .header-container { flex-direction: column; }
+      .crisis-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>🌿 Haven of Calmness</h1>
+      <p>your sanctuary for mental wellness</p>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="wellness-tools.html">Wellness Tools</a>
+      <a href="resources.html" class="active">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-banner">
+    <h1>📚 Free Resources 📚</h1>
+    <p>Downloadable guides, articles, and tools to support your mental wellness journey</p>
+  </div>
+
+  <div class="container">
+    <!-- Guided Articles -->
+    <div class="resource-category">
+      <h2 class="category-title">📖 Guided Articles</h2>
+      <div class="resources-grid">
+        <div class="resource-card" data-resource="anxiety-guide">
+          <div class="resource-icon">😰</div>
+          <h3>Understanding Anxiety</h3>
+          <p>Learn what anxiety is, common symptoms, and practical coping strategies.</p>
+          <span class="resource-tag">📖 10 min read</span>
+          <button class="read-btn">Read Article →</button>
+        </div>
+        <div class="resource-card" data-resource="sleep-guide">
+          <div class="resource-icon">😴</div>
+          <h3>Better Sleep Guide</h3>
+          <p>Tips and techniques for improving sleep quality and reducing insomnia.</p>
+          <span class="resource-tag">📖 8 min read</span>
+          <button class="read-btn">Read Article →</button>
+        </div>
+        <div class="resource-card" data-resource="stress-guide">
+          <div class="resource-icon">🌿</div>
+          <h3>Stress Management</h3>
+          <p>Evidence-based strategies to reduce stress and build resilience.</p>
+          <span class="resource-tag">📖 12 min read</span>
+          <button class="read-btn">Read Article →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Downloadable Workbooks -->
+    <div class="resource-category">
+      <h2 class="category-title">📥 Downloadable Workbooks</h2>
+      <div class="resources-grid">
+        <div class="resource-card" data-resource="self-care-workbook">
+          <div class="resource-icon">💚</div>
+          <h3>Self-Care Workbook</h3>
+          <p>Daily practices, journaling prompts, and activities for emotional wellness.</p>
+          <span class="resource-tag">📄 PDF - 25 pages</span>
+          <button class="download-btn">Download Free →</button>
+        </div>
+        <div class="resource-card" data-resource="anxiety-workbook">
+          <div class="resource-icon">🧘</div>
+          <h3>Anxiety Relief Workbook</h3>
+          <p>Exercises to identify triggers, challenge anxious thoughts, and find calm.</p>
+          <span class="resource-tag">📄 PDF - 18 pages</span>
+          <button class="download-btn">Download Free →</button>
+        </div>
+        <div class="resource-card" data-resource="gratitude-journal">
+          <div class="resource-icon">🌸</div>
+          <h3>30-Day Gratitude Journal</h3>
+          <p>Daily prompts to cultivate gratitude and positive thinking.</p>
+          <span class="resource-tag">📄 PDF - 32 pages</span>
+          <button class="download-btn">Download Free →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video Resources -->
+    <div class="resource-category">
+      <h2 class="category-title">🎥 Video Resources</h2>
+      <div class="resources-grid">
+        <div class="resource-card" data-resource="meditation-video">
+          <div class="resource-icon">🎬</div>
+          <h3>Guided Meditation</h3>
+          <p>10-minute mindfulness meditation for beginners.</p>
+          <span class="resource-tag">▶️ 10 min video</span>
+          <button class="watch-btn">Watch Now →</button>
+        </div>
+        <div class="resource-card" data-resource="breathing-video">
+          <div class="resource-icon">🌬️</div>
+          <h3>Breathing Exercises</h3>
+          <p>Learn 4 calming breathing techniques for anxiety relief.</p>
+          <span class="resource-tag">▶️ 8 min video</span>
+          <button class="watch-btn">Watch Now →</button>
+        </div>
+        <div class="resource-card" data-resource="sleep-video">
+          <div class="resource-icon">🛌</div>
+          <h3>Sleep Hygiene Tips</h3>
+          <p>Practical advice for creating healthy sleep habits.</p>
+          <span class="resource-tag">▶️ 12 min video</span>
+          <button class="watch-btn">Watch Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crisis Support Section -->
+    <div class="crisis-section">
+      <h2 style="color: #e67e22; margin-bottom: 0.5rem;">🆘 Immediate Crisis Support</h2>
+      <p style="color: #5d4037;">If you're in crisis or need immediate help, these resources are available 24/7</p>
+      <div class="crisis-buttons">
+        <button class="crisis-btn" onclick="showCrisisHelpline()">📞 Call Crisis Helpline</button>
+        <button class="crisis-btn secondary" onclick="showTextSupport()">💬 Text Support</button>
+        <button class="crisis-btn" onclick="showKenyaRedCross()">🇰🇪 Kenya Red Cross</button>
+        <button class="crisis-btn secondary" onclick="showEmergencyInfo()">🚨 Emergency Info</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>🌿 Haven of Calmness — Your sanctuary for mental wellness</p>
+  <p style="margin-top: 10px;">© 2026 Haven of Calmness | Free resources for everyone | Always here for you</p>
+</footer>
+
+<!-- Modal -->
+<div id="resourceModal" class="modal">
+  <div class="modal-content" id="modalContent">
+    <h3 id="modalTitle">Resource Title</h3>
+    <div id="modalBody">Resource content goes here</div>
+    <button class="close-modal">Close</button>
+  </div>
+</div>
+
+<script>
+  // Modal functionality
+  const modal = document.getElementById('resourceModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  
+  function openModal(title, content) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = content;
+    modal.style.display = 'flex';
+  }
+  
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+  
+  document.querySelector('.close-modal').addEventListener('click', closeModal);
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  
+  // Article content generators
+  function getAnxietyGuideContent() {
+    return `
+      <p><strong>Understanding Anxiety: A Comprehensive Guide</strong></p>
+      <p>Anxiety is your body's natural response to stress. It's a feeling of fear or apprehension about what's to come. While occasional anxiety is normal, persistent anxiety can interfere with daily life.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Common Symptoms:</h4>
+      <ul>
+        <li>Restlessness or feeling on edge</li>
+        <li>Rapid heartbeat and breathing</li>
+        <li>Trouble concentrating or sleeping</li>
+        <li>Muscle tension and headaches</li>
+      </ul>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Coping Strategies:</h4>
+      <ul>
+        <li>Practice deep breathing (4-7-8 technique)</li>
+        <li>Challenge anxious thoughts with logic</li>
+        <li>Exercise regularly to release tension</li>
+        <li>Talk to someone you trust</li>
+      </ul>
+      <p><strong>Remember:</strong> You are not alone. Many people experience anxiety, and help is available.</p>
+    `;
+  }
+  
+  function getSleepGuideContent() {
+    return `
+      <p><strong>Better Sleep Guide: Tips for Restful Nights</strong></p>
+      <p>Quality sleep is essential for mental and physical health. Here are evidence-based strategies to improve your sleep.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Sleep Hygiene Tips:</h4>
+      <ul>
+        <li>Stick to a consistent sleep schedule</li>
+        <li>Create a relaxing bedtime routine</li>
+        <li>Limit screen time 1 hour before bed</li>
+        <li>Keep your bedroom cool, dark, and quiet</li>
+        <li>Avoid caffeine after 2 PM</li>
+      </ul>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Relaxation Techniques:</h4>
+      <ul>
+        <li>Progressive muscle relaxation</li>
+        <li>Guided sleep meditations</li>
+        <li>Breathing exercises (box breathing)</li>
+      </ul>
+    `;
+  }
+  
+  function getStressGuideContent() {
+    return `
+      <p><strong>Stress Management: Building Resilience</strong></p>
+      <p>Stress is a normal part of life, but chronic stress can harm your health. Learn to manage it effectively.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Quick Stress Relievers:</h4>
+      <ul>
+        <li>Take 5 deep breaths</li>
+        <li>Step outside for fresh air</li>
+        <li>Listen to calming music</li>
+        <li>Stretch your neck and shoulders</li>
+      </ul>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Long-term Strategies:</h4>
+      <ul>
+        <li>Regular exercise (30 min daily)</li>
+        <li>Mindfulness meditation</li>
+        <li>Setting healthy boundaries</li>
+        <li>Connecting with supportive people</li>
+      </ul>
+    `;
+  }
+  
+  // Download handlers
+  function getSelfCareWorkbookContent() {
+    return `
+      <p><strong>Self-Care Workbook</strong> (PDF - 25 pages)</p>
+      <p>This workbook includes daily practices, journaling prompts, and activities to support your emotional wellness.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">What's Inside:</h4>
+      <ul>
+        <li>Daily self-care checklist</li>
+        <li>Gratitude journaling pages</li>
+        <li>Mood tracking sheets</li>
+        <li>Relaxation techniques guide</li>
+        <li>Weekly reflection prompts</li>
+      </ul>
+      <p>Click the button below to download your free workbook (simulated download).</p>
+      <button onclick="simulateDownload('Self-Care-Workbook.pdf')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-top: 1rem;">📥 Download PDF</button>
+    `;
+  }
+  
+  function getAnxietyWorkbookContent() {
+    return `
+      <p><strong>Anxiety Relief Workbook</strong> (PDF - 18 pages)</p>
+      <p>Practical exercises to help you understand and manage anxiety.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Contents:</h4>
+      <ul>
+        <li>Anxiety triggers worksheet</li>
+        <li>Thought-challenging exercises</li>
+        <li>Grounding techniques guide</li>
+        <li>Relaxation scripts</li>
+        <li>Emergency coping plan</li>
+      </ul>
+      <button onclick="simulateDownload('Anxiety-Relief-Workbook.pdf')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-top: 1rem;">📥 Download PDF</button>
+    `;
+  }
+  
+  function getGratitudeJournalContent() {
+    return `
+      <p><strong>30-Day Gratitude Journal</strong> (PDF - 32 pages)</p>
+      <p>Cultivate gratitude and positive thinking with daily prompts.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Features:</h4>
+      <ul>
+        <li>Daily gratitude prompts</li>
+        <li>Weekly reflection pages</li>
+        <li>Positive affirmation tracker</li>
+        <li>"Good things that happened" log</li>
+        <li>Monthly summary pages</li>
+      </ul>
+      <button onclick="simulateDownload('Gratitude-Journal.pdf')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; margin-top: 1rem;">📥 Download PDF</button>
+    `;
+  }
+  
+  // Video content
+  function getMeditationContent() {
+    return `
+      <p><strong>Guided Meditation for Beginners</strong> (10 minutes)</p>
+      <p>This guided meditation will help you relax and center your mind. Find a comfortable position, close your eyes, and follow along.</p>
+      <div style="background: #e8f5e9; padding: 2rem; text-align: center; border-radius: 20px; margin: 1rem 0;">
+        <div style="font-size: 3rem;">🎧</div>
+        <p style="margin: 1rem 0;">▶️ Audio meditation would play here</p>
+        <p style="font-size: 0.8rem;">In a real implementation, this would link to an audio/video file</p>
+      </div>
+      <button onclick="simulateVideoPlay('Guided Meditation')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer;">▶️ Play Meditation</button>
+    `;
+  }
+  
+  function getBreathingVideoContent() {
+    return `
+      <p><strong>4 Calming Breathing Techniques</strong> (8 minutes)</p>
+      <p>Learn these evidence-based breathing exercises to reduce anxiety and stress.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Techniques Covered:</h4>
+      <ul>
+        <li>Diaphragmatic breathing</li>
+        <li>4-7-8 breathing</li>
+        <li>Box breathing</li>
+        <li>Alternate nostril breathing</li>
+      </ul>
+      <button onclick="simulateVideoPlay('Breathing Exercises')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer;">▶️ Play Video</button>
+    `;
+  }
+  
+  function getSleepVideoContent() {
+    return `
+      <p><strong>Sleep Hygiene Tips for Better Rest</strong> (12 minutes)</p>
+      <p>Practical advice and science-backed strategies for improving your sleep quality.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">What You'll Learn:</h4>
+      <ul>
+        <li>Creating the ideal sleep environment</li>
+        <li>Bedtime routines that work</li>
+        <li>Foods that promote sleep</li>
+        <li>When to seek professional help</li>
+      </ul>
+      <button onclick="simulateVideoPlay('Sleep Hygiene Tips')" style="background: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer;">▶️ Play Video</button>
+    `;
+  }
+  
+  // Simulated download function
+  window.simulateDownload = function(filename) {
+    showToast(`Download started: ${filename}`);
+  };
+  
+  window.simulateVideoPlay = function(title) {
+    showToast(`Playing: ${title}`);
+  };
+  
+  // Crisis support functions
+  window.showCrisisHelpline = function() {
+    const content = `
+      <p><strong>📞 Crisis Helpline</strong></p>
+      <p>24/7 confidential crisis support. You are not alone.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Call: <span style="font-size: 1.5rem;">0768902641</span></h4>
+      <p>Available 24 hours a day, 7 days a week.</p>
+      <p>Trained counselors are ready to listen and support you.</p>
+    `;
+    openModal("Crisis Helpline", content);
+  };
+  
+  window.showTextSupport = function() {
+    const content = `
+      <p><strong>💬 Text Support Service</strong></p>
+      <p>Free, confidential text-based crisis support.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Text "CALM" to: <span style="font-size: 1.5rem;">1199</span></h4>
+      <p>A trained crisis counselor will respond within minutes.</p>
+      <p>Available 24/7 at no cost.</p>
+    `;
+    openModal("Text Support", content);
+  };
+  
+  window.showKenyaRedCross = function() {
+    const content = `
+      <p><strong>🇰🇪 Kenya Red Cross</strong></p>
+      <p>Emergency response and mental health support services.</p>
+      <h4 style="color: #2e7d32; margin: 1rem 0 0.5rem;">Call: <span style="font-size: 1.5rem;">1199</span></h4>
+      <p>Website: www.redcross.or.ke</p>
+      <p>Available 24/7 for emergency assistance.</p>
+    `;
+    openModal("Kenya Red Cross", content);
+  };
+  
+  window.showEmergencyInfo = function() {
+    const content = `
+      <p><strong>🚨 Emergency Information</strong></p>
+      <p>If this is a life-threatening emergency, please call emergency services immediately.</p>
+      <h4 style="color: #e67e22; margin: 1rem 0 0.5rem;">Emergency Numbers:</h4>
+      <ul>
+        <li><strong>Police / Ambulance:</strong> 999 or 112</li>
+        <li><strong>Crisis Helpline:</strong> 0768902641</li>
+        <li><strong>Red Cross:</strong> 1199</li>
+      </ul>
+      <p>Go to your nearest emergency room if you are in immediate danger.</p>
+      <p style="margin-top: 1rem; font-style: italic;">💚 You matter. Help is available.</p>
+    `;
+    openModal("Emergency Information", content);
+  };
+  
+  // Toast notification
+  function showToast(message) {
+    const toast = document.createElement('div');
+    toast.textContent = message;
+    toast.style.cssText = `
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2e7d32;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      z-index: 2000;
+      animation: fadeInOut 2s ease;
+      font-size: 0.9rem;
+    `;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+  }
+  
+  // Add animation style
+  const animStyle = document.createElement('style');
+  animStyle.textContent = `
+    @keyframes fadeInOut {
+      0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+    }
+  `;
+  document.head.appendChild(animStyle);
+  
+  // Map resources to content
+  const resourceContent = {
+    'anxiety-guide': { title: "📖 Understanding Anxiety", content: getAnxietyGuideContent() },
+    'sleep-guide': { title: "📖 Better Sleep Guide", content: getSleepGuideContent() },
+    'stress-guide': { title: "📖 Stress Management", content: getStressGuideContent() },
+    'self-care-workbook': { title: "📥 Self-Care Workbook", content: getSelfCareWorkbookContent() },
+    'anxiety-workbook': { title: "📥 Anxiety Relief Workbook", content: getAnxietyWorkbookContent() },
+    'gratitude-journal': { title: "📥 30-Day Gratitude Journal", content: getGratitudeJournalContent() },
+    'meditation-video': { title: "🎥 Guided Meditation", content: getMeditationContent() },
+    'breathing-video': { title: "🎥 Breathing Exercises", content: getBreathingVideoContent() },
+    'sleep-video': { title: "🎥 Sleep Hygiene Tips", content: getSleepVideoContent() }
+  };
+  
+  // Add click handlers to all resource cards
+  document.querySelectorAll('.resource-card').forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Don't trigger if clicking on button (button has its own handler)
+      if (e.target.tagName === 'BUTTON') return;
+      
+      const resource = card.getAttribute('data-resource');
+      if (resourceContent[resource]) {
+        openModal(resourceContent[resource].title, resourceContent[resource].content);
+      }
+    });
+    
+    // Handle buttons inside cards
+    const btn = card.querySelector('button');
+    if (btn) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const resource = card.getAttribute('data-resource');
+        if (resourceContent[resource]) {
+          openModal(resourceContent[resource].title, resourceContent[resource].content);
+        }
+      });
+    }
+  });
+  
+  // Welcome message
+  setTimeout(() => {
+    showToast('🌿 Welcome to Resources! Free materials for your wellness journey');
+  }, 1000);
+</script>
+</body>
+</html>

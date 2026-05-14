@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Haven of Calmness | Your Sanctuary for Mental Wellness</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      /* Local background image - REPLACE 'your-image.jpg' with your actual filename */
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #2d4a22;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Add a soft nature-inspired overlay for text readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(46, 204, 113, 0.15), rgba(39, 174, 96, 0.2), rgba(255, 255, 255, 0.1));
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Ensure content stays above the overlay */
+    header, main, footer, .container, .hero, .hero-content, .btn-group, .grid-3, .wellness-glow {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Bright Nature Color Palette */
+    :root {
+      --bright-leaf: #2ecc71;
+      --deep-forest: #27ae60;
+      --sunshine-yellow: #f1c40f;
+      --warm-amber: #f39c12;
+      --clear-sky: #3498db;
+      --fresh-mint: #1abc9c;
+      --sunset-orange: #e67e22;
+      --meadow-green: #6ab04c;
+      --buttercup: #f9ca24;
+      --soft-coral: #ff7e5e;
+      --bg-light: #f0fae6;
+      --bg-card: rgba(255, 255, 250, 0.95);
+      --text-primary: #2d4a22;
+      --text-secondary: #5a7d3c;
+      --border-glow: rgba(46, 204, 113, 0.3);
+      --shadow-glow: 0 12px 28px rgba(46, 204, 113, 0.12);
+      --radius-card: 32px;
+      --glow-effect: 0 6px 14px rgba(46, 204, 113, 0.15);
+    }
+
+    /* Header - fresh and bright */
+    header {
+      background: rgba(255, 255, 250, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      border-bottom: 3px solid #2ecc71;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #27ae60, #2ecc71);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 0.9rem;
+      color: #27ae60;
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5a7d3c;
+      font-weight: 600;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 4px;
+      font-size: 1rem;
+    }
+
+    nav a:hover {
+      border-bottom-color: #2ecc71;
+      color: #27ae60;
+      transform: translateY(-2px);
+    }
+
+    /* Hero section - bright and welcoming */
+    .hero {
+      background: linear-gradient(125deg, #e6f7e6 0%, #fef5e7 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      border-radius: 0 0 60px 60px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 20px rgba(46, 204, 113, 0.08);
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #27ae60, #2ecc71);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #5a7d3c;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      box-shadow: 0 8px 18px rgba(46, 204, 113, 0.3);
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(46, 204, 113, 0.4);
+      background: linear-gradient(135deg, #27ae60, #219a52);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 1.05rem;
+      letter-spacing: 0.3px;
+      background: transparent;
+      color: #27ae60;
+      border: 2px solid #2ecc71;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(46, 204, 113, 0.1);
+      transform: translateY(-3px);
+      border-color: #27ae60;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.8rem;
+    }
+
+    .section-title {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      color: #27ae60;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #5a7d3c;
+      max-width: 650px;
+      margin: -0.4rem auto 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* Cards - bright and fresh */
+    .grid-3 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 250, 0.95);
+      backdrop-filter: blur(4px);
+      border-radius: var(--radius-card);
+      padding: 2rem 1.8rem;
+      width: 300px;
+      box-shadow: var(--shadow-glow);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(46, 204, 113, 0.25);
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      background: #ffffff;
+      border-color: #2ecc71;
+      box-shadow: 0 24px 36px -12px rgba(46, 204, 113, 0.25);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.9rem;
+      color: #27ae60;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: #5a7d3c;
+      font-weight: 500;
+    }
+
+    /* Wellness highlights - bright section */
+    .wellness-glow {
+      background: linear-gradient(120deg, #e6f7e6, #fef5e7);
+      border-radius: 48px;
+      padding: 2rem 1.8rem;
+      margin-top: 1rem;
+      border: 1px solid rgba(46, 204, 113, 0.2);
+    }
+
+    .inspo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .inspo-item {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.5rem;
+      width: 240px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.04);
+      transition: 0.2s;
+      border: 1px solid rgba(46, 204, 113, 0.25);
+    }
+
+    .inspo-item:hover {
+      transform: scale(1.02);
+      background: #fefef5;
+      border-color: #2ecc71;
+    }
+
+    .inspo-item span {
+      font-size: 2.8rem;
+      display: block;
+    }
+
+    .inspo-item h3 {
+      color: #27ae60;
+      margin: 8px 0;
+    }
+
+    .inspo-item p {
+      color: #5a7d3c;
+    }
+
+    .inspo-item button {
+      background: #e8f8e8 !important;
+      color: #27ae60 !important;
+      border: 1px solid #2ecc71 !important;
+    }
+
+    .inspo-item button:hover {
+      background: #d4f0d4 !important;
+    }
+
+    /* Crisis banner - bright but caring */
+    .crisis-banner {
+      background: #fef5e7;
+      border-left: 12px solid #f1c40f;
+      padding: 1.8rem;
+      border-radius: 34px;
+      margin-top: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .crisis-banner h3 {
+      color: #e67e22;
+      font-weight: 800;
+    }
+
+    .crisis-banner p {
+      color: #5a7d3c;
+      font-weight: 500;
+    }
+
+    /* Footer - bright green */
+    footer {
+      background: linear-gradient(110deg, #27ae60, #2ecc71);
+      color: #ffffff;
+      padding: 2rem;
+      text-align: center;
+      margin-top: 3rem;
+      border-radius: 48px 48px 0 0;
+      font-weight: 500;
+    }
+
+    /* Engagement badges */
+    .happy-badge {
+      display: inline-block;
+      background: #fef5e7;
+      padding: 0.4rem 1.1rem;
+      border-radius: 100px;
+      font-weight: 600;
+      color: #27ae60;
+      margin-bottom: 1rem;
+      border: 1px solid #2ecc71;
+    }
+
+    /* Mood tracker - bright nature */
+    .mood-tracker-wrapper {
+      background: #ffffff !important;
+      border: 1px solid rgba(46, 204, 113, 0.3) !important;
+    }
+
+    .mood-tracker-wrapper h3 {
+      color: #27ae60 !important;
+    }
+
+    .mood-btn {
+      background: #e6f7e6 !important;
+      border: 1px solid #2ecc71 !important;
+    }
+
+    .mood-btn span {
+      color: #5a7d3c !important;
+    }
+
+    .mood-btn:hover {
+      background: #d4efdf !important;
+    }
+
+    #moodHistoryList div {
+      background: #e6f7e6 !important;
+      color: #2d4a22 !important;
+    }
+
+    #moodFeedback {
+      color: #27ae60 !important;
+    }
+
+    /* Registration form - nature themed */
+    #registrationForm input,
+    #registrationForm select {
+      background: #ffffff !important;
+      border: 1px solid #2ecc71 !important;
+      color: #2d4a22 !important;
+    }
+
+    #registrationForm label {
+      color: #27ae60 !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .hero h2 { font-size: 2.2rem; }
+      .section-title { font-size: 2rem; }
+      .card { width: 100%; max-width: 340px; }
+      .header-container { flex-direction: column; }
+      .inspo-item { width: 100%; max-width: 260px; }
+    }
+
+    </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <h1>☀️ Haven of Calmness</h1>
+      <p>your radiant space for mental wellness</p>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#wellness-tools">Wellness tools</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2>Welcome to Your Uplifting Sanctuary 🌻</h2>
+      <p>A vibrant, calming space where you can breathe, reflect, and find gentle support. Bright days start with small steps.</p>
+      <div class="btn-group">
+        <a href="#services" class="btn-primary">✨ Explore wellness</a>
+        <a href="#resources" class="btn-secondary">📘 Guided tools</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Member Registration Section -->
+<div class="container" id="registration" style="margin-bottom: 2rem;">
+  <div style="background: linear-gradient(135deg, #410166, #0f1724); border-radius: 48px; padding: 2rem; border: 1px solid rgba(230, 184, 94, 0.3);">
+    <h2 class="section-title" style="margin-bottom: 0.5rem;">📝 Join Our Community</h2>
+    <p class="section-sub" style="margin-bottom: 2rem;">Register for free to access wellness resources, support groups, and personalized guidance</p>
+    
+    <form id="registrationForm" style="max-width: 600px; margin: 0 auto;">
+      <!-- Full Name -->
+      <div style="margin-bottom: 1.2rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">Full Name *</label>
+        <input type="text" id="fullName" required style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+      </div>
+      
+      <!-- Email Address -->
+      <div style="margin-bottom: 1.2rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">Email Address *</label>
+        <input type="email" id="email" required style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+      </div>
+      
+      <!-- Phone Number -->
+      <div style="margin-bottom: 1.2rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">Phone Number</label>
+        <input type="tel" id="phone" style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+      </div>
+      
+      <!-- Age Group -->
+      <div style="margin-bottom: 1.2rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">Age Group *</label>
+        <select id="ageGroup" required style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+          <option value="">Select your age group</option>
+          <option value="under18">Under 18</option>
+          <option value="18-25">18 - 25 years</option>
+          <option value="26-35">26 - 35 years</option>
+          <option value="36-50">36 - 50 years</option>
+          <option value="50+">50+ years</option>
+        </select>
+      </div>
+      
+      <!-- Support Interest -->
+      <div style="margin-bottom: 1.2rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">I'm looking for support with... *</label>
+        <select id="supportInterest" required style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+          <option value="">Select an option</option>
+          <option value="anxiety">Anxiety & Stress</option>
+          <option value="depression">Depression & Mood</option>
+          <option value="sleep">Sleep Issues</option>
+          <option value="relationships">Relationships</option>
+          <option value="grief">Grief & Loss</option>
+          <option value="general">General Wellness</option>
+        </select>
+      </div>
+      
+      <!-- How did you hear about us? -->
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: block; margin-bottom: 0.5rem; color: #e6b85e; font-weight: 600;">How did you hear about us?</label>
+        <select id="referral" style="width: 100%; padding: 12px 16px; border-radius: 28px; border: 1px solid rgba(230, 184, 94, 0.3); background: rgba(30, 35, 48, 0.9); color: #d4dcec; font-size: 1rem;">
+          <option value="">Select an option</option>
+          <option value="search">Internet Search</option>
+          <option value="social">Social Media</option>
+          <option value="friend">Friend or Family</option>
+          <option value="doctor">Healthcare Provider</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      
+      <!-- Privacy Consent -->
+      <div style="margin-bottom: 1.5rem;">
+        <label style="display: flex; align-items: center; gap: 10px; color: #b8c7e7; cursor: pointer;">
+          <input type="checkbox" id="privacyConsent" required style="width: 18px; height: 18px; cursor: pointer;">
+          <span>I agree to the <a href="#" style="color: #e6b85e;">Privacy Policy</a> and consent to receiving wellness resources via email *</span>
+        </label>
+      </div>
+      
+      <!-- Submit Button -->
+      <button type="submit" id="registerBtn" style="width: 100%; background: #e6b85e; color: #1a1f2e; border: none; padding: 14px; border-radius: 40px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: all 0.2s;">
+        🌸 Register Now (Free)
+      </button>
+      
+      <p style="text-align: center; margin-top: 1rem; font-size: 0.8rem; color: #9aa9c1;">
+        🔒 Your information is confidential. We never share your data with third parties.
+      </p>
+    </form>
+    
+    <!-- Success Message (hidden by default) -->
+    <div id="successMessage" style="display: none; text-align: center; padding: 2rem; background: rgba(92, 138, 140, 0.2); border-radius: 32px; margin-top: 1rem;">
+      <div style="font-size: 3rem;">🎉</div>
+      <h3 style="color: #e6b85e; margin: 1rem 0;">Registration Successful!</h3>
+      <p style="color: #b8c7e7;">Thank you for joining Haven of Calmness. A welcome email has been sent to your inbox with wellness resources.</p>
+      <button onclick="resetForm()" style="margin-top: 1rem; background: transparent; border: 1px solid #e6b85e; color: #e6b85e; padding: 8px 24px; border-radius: 40px; cursor: pointer;">Register Another Member</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Registration Form Handler
+  const form = document.getElementById('registrationForm');
+  const successDiv = document.getElementById('successMessage');
+  const registerBtn = document.getElementById('registerBtn');
+  
+  function saveRegistration(userData) {
+    let registrations = [];
+    const existing = localStorage.getItem('haven_registrations');
+    if (existing) {
+      registrations = JSON.parse(existing);
+    }
+    registrations.push({
+      ...userData,
+      registeredAt: new Date().toISOString()
+    });
+    localStorage.setItem('haven_registrations', JSON.stringify(registrations));
+  }
+  
+  function sendEmailNotification(email, name) {
+    const subject = encodeURIComponent('Welcome to Haven of Calmness!');
+    const body = encodeURIComponent(`Hello ${name},\n\nThank you for registering with Haven of Calmness. We're here to support you on your wellness journey.\n\nYou now have access to:\n• Free weekly support groups\n• Guided meditation audios\n• Self-care workbooks\n• 24/7 crisis support\n\nVisit our website anytime for resources.\n\nWith warmth,\nThe Haven of Calmness Team`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+  
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const ageGroup = document.getElementById('ageGroup').value;
+    const supportInterest = document.getElementById('supportInterest').value;
+    const referral = document.getElementById('referral').value;
+    const privacyConsent = document.getElementById('privacyConsent').checked;
+    
+    if (!fullName) {
+      alert('Please enter your full name');
+      return;
+    }
+    if (!email) {
+      alert('Please enter your email address');
+      return;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+      alert('Please enter a valid email address');
+      return;
+    }
+    if (!ageGroup) {
+      alert('Please select your age group');
+      return;
+    }
+    if (!supportInterest) {
+      alert('Please select what support you are looking for');
+      return;
+    }
+    if (!privacyConsent) {
+      alert('Please agree to the Privacy Policy to continue');
+      return;
+    }
+    
+    const userData = {
+      fullName: fullName,
+      email: email,
+      phone: phone,
+      ageGroup: ageGroup,
+      supportInterest: supportInterest,
+      referral: referral,
+      registeredAt: new Date().toLocaleString()
+    };
+    
+    saveRegistration(userData);
+    sendEmailNotification(email, fullName);
+    
+    form.style.display = 'none';
+    successDiv.style.display = 'block';
+    
+    console.log('Registration saved:', userData);
+  });
+  
+  window.resetForm = function() {
+    form.reset();
+    form.style.display = 'block';
+    successDiv.style.display = 'none';
+  };
+  
+  const inputs = document.querySelectorAll('#registrationForm input, #registrationForm select');
+  inputs.forEach(input => {
+    input.addEventListener('focus', function() {
+      this.style.borderColor = '#e6b85e';
+      this.style.outline = 'none';
+    });
+    input.addEventListener('blur', function() {
+      this.style.borderColor = 'rgba(230, 184, 94, 0.3)';
+    });
+  });
+  
+  if (registerBtn) {
+    registerBtn.addEventListener('mouseenter', function() {
+      this.style.transform = 'translateY(-2px)';
+      this.style.boxShadow = '0 8px 20px rgba(230, 184, 94, 0.3)';
+    });
+    registerBtn.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0)';
+      this.style.boxShadow = 'none';
+    });
+  }
+</script>
+
+<style>
+  #registrationForm input:focus, 
+  #registrationForm select:focus {
+    border-color: #e6b85e !important;
+    outline: none;
+  }
+  
+  #registrationForm input::placeholder {
+    color: #6a7a8e;
+  }
+</style>
+
+ 
+      <!-- dynamic little pop-up notifications for interaction -->
+      <div id="interactiveToast" style="text-align: center; margin-top: 24px; font-weight: 500; color: #d2691e; min-height: 50px;"></div>
+    </div>
+  </div>
+
+
+
+<!-- Mood Tracker Widget - Add this inside your homepage (e.g., inside .hero-content or right after .btn-group) -->
+<div class="mood-tracker-wrapper" style="max-width: 500px; margin: 2rem auto 0; background: white; border-radius: 48px; padding: 1.2rem 1.5rem 1.8rem; box-shadow: 0 20px 30px rgba(255,100,0,0.15); border: 1px solid #ffcd94;">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 0.8rem;">
+    <span style="font-size: 1.8rem;">🌼</span>
+    <h3 style="color: #e46e2e; font-weight: 700; margin: 0;">How are you feeling right now?</h3>
+  </div>
+  <p style="text-align: center; color: #b95f20; font-size: 0.85rem; margin-bottom: 1.2rem;">Tap a mood — it's anonymous & saved in your browser</p>
+  
+  <div class="mood-options" style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+    <button data-mood="radiant" class="mood-btn" style="background: #ffe3b5; border: none; border-radius: 60px; padding: 10px 16px; font-size: 1.5rem; cursor: pointer; transition: 0.2s; flex: 1; min-width: 65px;">😊<span style="display: block; font-size: 0.7rem; color:#b85b1a;">Radiant</span></button>
+    <button data-mood="calm" class="mood-btn" style="background: #ffe3b5; border: none; border-radius: 60px; padding: 10px 16px; font-size: 1.5rem; cursor: pointer; transition: 0.2s; flex: 1; min-width: 65px;">😌<span style="display: block; font-size: 0.7rem; color:#b85b1a;">Calm</span></button>
+    <button data-mood="okay" class="mood-btn" style="background: #ffe3b5; border: none; border-radius: 60px; padding: 10px 16px; font-size: 1.5rem; cursor: pointer; transition: 0.2s; flex: 1; min-width: 65px;">😐<span style="display: block; font-size: 0.7rem; color:#b85b1a;">Okay</span></button>
+    <button data-mood="low" class="mood-btn" style="background: #ffe3b5; border: none; border-radius: 60px; padding: 10px 16px; font-size: 1.5rem; cursor: pointer; transition: 0.2s; flex: 1; min-width: 65px;">😔<span style="display: block; font-size: 0.7rem; color:#b85b1a;">Low</span></button>
+    <button data-mood="anxious" class="mood-btn" style="background: #ffe3b5; border: none; border-radius: 60px; padding: 10px 16px; font-size: 1.5rem; cursor: pointer; transition: 0.2s; flex: 1; min-width: 65px;">😰<span style="display: block; font-size: 0.7rem; color:#b85b1a;">Anxious</span></button>
+  </div>
+  
+  <div id="moodFeedback" style="text-align: center; font-size: 0.9rem; font-weight: 500; margin-bottom: 12px; color:#d0672a;">✨ Tap any mood to track how you feel ✨</div>
+  
+  <div style="background: #fff7ef; border-radius: 28px; padding: 12px; margin-top: 8px;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; margin-bottom: 8px;">
+      <span style="font-weight: 600; color:#c45c1a;">📊 Your recent moods</span>
+      <button id="clearMoodHistory" style="background: none; border: none; color:#ff9146; font-size: 0.7rem; cursor: pointer; text-decoration: underline;">Clear history</button>
+    </div>
+    <div id="moodHistoryList" style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-height: 90px; overflow-y: auto; padding: 4px;">
+      <span style="color:#c47a42;">— No entries yet —</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+  
+    const STORAGE_KEY = 'haven_mood_journal';
+    
+    // get stored moods or init empty array
+    let moodEntries = [];
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored) {
+        moodEntries = JSON.parse(stored);
+        if (!Array.isArray(moodEntries)) moodEntries = [];
+      }
+    } catch(e) { moodEntries = []; }
+    
+    // helper: format time
+    function getTimeStamp() {
+      const now = new Date();
+      return now.toLocaleString([], { hour: '2-digit', minute:'2-digit', month:'short', day:'numeric' });
+    }
+    
+    // emoji + label for mood
+    function getMoodDisplay(moodType) {
+      const map = {
+        radiant: { emoji: '😊', label: 'Radiant' },
+        calm: { emoji: '😌', label: 'Calm' },
+        okay: { emoji: '😐', label: 'Okay' },
+        low: { emoji: '😔', label: 'Low' },
+        anxious: { emoji: '😰', label: 'Anxious' }
+      };
+      return map[moodType] || { emoji: '🌟', label: moodType };
+    }
+    
+    // save moods to localStorage + refresh UI
+    function saveMoodsAndRender() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(moodEntries));
+      renderMoodHistory();
+    }
+    
+    // add new mood entry
+    function addMoodEntry(moodType) {
+      const now = new Date();
+      const timestamp = getTimeStamp();
+      moodEntries.unshift({
+        mood: moodType,
+        time: timestamp,
+        fullDate: now.toISOString()
+      });
+      // keep last 15 entries to keep history tidy
+      if (moodEntries.length > 15) moodEntries.pop();
+      saveMoodsAndRender();
+      
+      // show feedback message
+      const moodDisplay = getMoodDisplay(moodType);
+      const feedbackDiv = document.getElementById('moodFeedback');
+      if (feedbackDiv) {
+        feedbackDiv.innerHTML = `💛 Logged: ${moodDisplay.emoji} ${moodDisplay.label} at ${getTimeStamp()} — You're taking care of your mind. 💛`;
+        setTimeout(() => {
+          if (feedbackDiv) feedbackDiv.innerHTML = '✨ Tap any mood to track how you feel ✨';
+        }, 2800);
+      }
+      
+      // optional: gentle animation / pulse on selected button
+      const btns = document.querySelectorAll('.mood-btn');
+      btns.forEach(btn => {
+        if (btn.getAttribute('data-mood') === moodType) {
+          btn.style.transform = 'scale(0.95)';
+          setTimeout(() => { btn.style.transform = ''; }, 150);
+        }
+      });
+    }
+    
+    // render history pills
+    function renderMoodHistory() {
+      const historyContainer = document.getElementById('moodHistoryList');
+      if (!historyContainer) return;
+      if (!moodEntries.length) {
+        historyContainer.innerHTML = '<span style="color:#c47a42;">— No entries yet —</span>';
+        return;
+      }
+      historyContainer.innerHTML = '';
+      moodEntries.slice(0, 10).forEach(entry => {
+        const moodDisplay = getMoodDisplay(entry.mood);
+        const pill = document.createElement('div');
+        pill.style.background = '#fff2e0';
+        pill.style.borderRadius = '40px';
+        pill.style.padding = '5px 12px';
+        pill.style.fontSize = '0.75rem';
+        pill.style.display = 'inline-flex';
+        pill.style.alignItems = 'center';
+        pill.style.gap = '6px';
+        pill.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05)';
+        pill.innerHTML = `${moodDisplay.emoji} ${moodDisplay.label} <span style="font-size:0.6rem; color:#d07c42;">${entry.time}</span>`;
+        historyContainer.appendChild(pill);
+      });
+      if (moodEntries.length > 10) {
+        const moreBadge = document.createElement('div');
+        moreBadge.style.fontSize = '0.7rem';
+        moreBadge.style.color = '#b96228';
+        moreBadge.style.padding = '5px 6px';
+        moreBadge.innerText = `+${moodEntries.length - 10} more`;
+        historyContainer.appendChild(moreBadge);
+      }
+    }
+    
+    // clear history
+    function clearHistory() {
+      if (confirm('Clear your mood history? This cannot be undone — but you can always add new moods 🌸')) {
+        moodEntries = [];
+        saveMoodsAndRender();
+        const feedbackDiv = document.getElementById('moodFeedback');
+        if (feedbackDiv) {
+          feedbackDiv.innerHTML = '🧹 History cleared. Start fresh — you got this! 🌼';
+          setTimeout(() => {
+            if (feedbackDiv) feedbackDiv.innerHTML = '✨ Tap any mood to track how you feel ✨';
+          }, 2000);
+        }
+      }
+    }
+    
+    // attach event listeners to mood buttons
+    function bindMoodEvents() {
+      const moodBtns = document.querySelectorAll('.mood-btn');
+      moodBtns.forEach(btn => {
+        btn.removeEventListener('click', moodClickHandler);
+        btn.addEventListener('click', moodClickHandler);
+      });
+      const clearBtn = document.getElementById('clearMoodHistory');
+      if (clearBtn) {
+        clearBtn.removeEventListener('click', clearHistory);
+        clearBtn.addEventListener('click', clearHistory);
+      }
+    }
+    
+    function moodClickHandler(e) {
+      const moodValue = this.getAttribute('data-mood');
+      if (moodValue) addMoodEntry(moodValue);
+    }
+    
+    // initial render
+    bindMoodEvents();
+    renderMoodHistory();
+    
+    // watch for dynamically added content? but normally static. 
+    // also add hover effect to mood buttons
+    const style = document.createElement('style');
+    style.textContent = `
+      .mood-btn:hover {
+        background: #ffd8a8 !important;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 12px rgba(255,120,0,0.2);
+      }
+      .mood-btn:active {
+        transform: scale(0.96);
+      }
+    `;
+    document.head.appendChild(style);
+  })();
+</script>
+
+  <!-- Crisis support banner: warm, with bright accent -->
+  <div class="container">
+    <div class="crisis-banner">
+      <h3> Immediate Support — You Matter</h3>
+      <p>If you're experiencing overwhelming feelings or a crisis, please reach out to professional help now. There is always hope.</p>
+      <p><strong>📞 Crisis Helpline (24/7):</strong> 0768902641  | <strong>🇰🇪 Kenya Red Cross:</strong> 1199</p>
+      <p style="margin-top: 12px;"> You are never alone — we're here for you with kindness.</p>
+    </div>
+  </div>
+
+  <!-- Inspirational quote marquee with bright vibe -->
+  <div class="container" style="text-align: center;">
+    <div style="background:#fff1e0; border-radius: 60px; padding: 1rem; display: inline-block; width: auto; margin: 0 auto;">
+      <p style="font-size: 1.15rem; font-weight: 600; color:#e5722e;">✨ "Small steps every day bring sunlight into your soul." ✨</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>🌸 Haven of Calmness — Your bright sanctuary for mental wellness</p>
+  <p style="margin-top: 10px;">© 2026 Haven of Calmness | Confidential & compassionate | 24/7 Support: 0768902641</p>
+  <p style="margin-top: 8px; font-size:0.85rem;">🌼 Uplift today · Encourage tomorrow</p>
+</footer>
+
+<script>
+  // Interactive wellness tools WITHOUT any AI - pure encouragement & warmth
+  (function() {
+    // Toast message display
+    const toastDiv = document.getElementById('interactiveToast');
+    function showMessage(msg, isSuccess = true) {
+      if (toastDiv) {
+        toastDiv.innerHTML = `<div style="background:#fff3cf; padding: 8px 16px; border-radius: 80px; display: inline-block; backdrop-filter: blur(2px); border-left: 5px solid #ff9f4a;">${msg}</div>`;
+        setTimeout(() => {
+          if (toastDiv) toastDiv.innerHTML = '';
+        }, 2800);
+      } else {
+        alert(msg);
+      }
+    }
+
+    // breathing exercise button
+    const breathBtn = document.getElementById('breathBtn');
+    if (breathBtn) {
+      breathBtn.addEventListener('click', () => {
+        showMessage('🌬️ Breathe in... (count 4) → Hold gently (4) → Exhale slowly (6). Repeat 3 times. Feel peaceful energy flow 🌞', true);
+      });
+    }
+
+    // gratitude reflection
+    const gratitudeBtn = document.getElementById('gratitudeBtn');
+    if (gratitudeBtn) {
+      gratitudeBtn.addEventListener('click', () => {
+        const examples = ["I appreciated a warm cup of tea ☕", "I smiled at a stranger", "I finished one small task", "I felt the sunshine", "I took a deep breath"];
+        const randomExample = examples[Math.floor(Math.random() * examples.length)];
+        showMessage(` 3 Good Things: 1) ${randomExample}  2) I showed up for myself  3) I am trying. You are enough! `, true);
+      });
+    }
+
+    // Stretch moment
+    const stretchBtn = document.getElementById('stretchBtn');
+    if (stretchBtn) {
+      stretchBtn.addEventListener('click', () => {
+        showMessage(' Reach up, side stretch, roll your neck. Take 10 seconds to feel your body. You just brightened your energy! 🌞', true);
+      });
+    }
+
+    // Additional optional: mood picker easter egg with lovely colors? No AI mandated.
+    // also we provide some dynamic card hovers but no intrusive.
+    const allCards = document.querySelectorAll('.card');
+    allCards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        const heading = card.querySelector('h3')?.innerText || 'resource';
+        showMessage(` Explore ${heading} — gentle wisdom is always here for you `, false);
+      });
+    });
+
+    // for the "inspo-item" extra comforting click
+    const inspoItems = document.querySelectorAll('.inspo-item');
+    inspoItems.forEach((item, idx) => {
+      item.style.cursor = "pointer";
+      item.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        const messages = [
+          " Breathe deeply — you are safe and the day holds beauty.",
+          " Gratitude shifts everything. What's one thing you're grateful for right now?",
+          " You are more resilient than you know. Keep going, sweet friend."
+        ];
+        showMessage(messages[idx % messages.length], true);
+      });
+    });
+
+    // adding live clock / encouragement, but purely non-AI
+    const heroSection = document.querySelector('.hero h2');
+    if (heroSection) {
+      // just a little time-based greeting to make it warm
+      const hour = new Date().getHours();
+      let greeting = "Hello Sunshine";
+      if (hour < 12) greeting = "Good Morning, Radiant one ";
+      else if (hour < 18) greeting = "Good Afternoon, beautiful soul ";
+      else greeting = "Good Evening, you are glowing ";
+      heroSection.innerHTML = `${greeting} `;
+    }
+  })();
+
+  // provide smooth anchor scrolling
+  document.querySelectorAll('nav a, .btn-primary, .btn-secondary').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+
+  // simple dynamic cheerful note after resource load
+  window.addEventListener('load', () => {
+    const container = document.querySelector('.container:last-of-type');
+    // optional small notification but only passive
+    console.log("🌼 Haven of Calmness — bright, safe, and totally AI-free");
+    // add small hovering effect for fun
+    const footer = document.querySelector('footer');
+    if (footer) {
+      footer.style.transition = "all 0.2s";
+    }
+    // small gift: a little rainbow sprinkle effect? just a warm smile in console
+    const styleToast = document.createElement('style');
+    styleToast.textContent = `#interactiveToast div { transition: all 0.2s ease; }`;
+    document.head.appendChild(styleToast);
+  });
+  
+// ==================== MAKE BUTTONS OPEN SERVICES PAGE ====================
+(function() {
+  // 1. Make "Explore Services" button open services.html page
+  const exploreServicesBtn = document.querySelector('.btn-primary');
+  if (exploreServicesBtn) {
+    exploreServicesBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'services.html';
+    });
+  }
+
+  // 2. Make "Guided Tools" button scroll to resources section (stay on same page)
+  const guidedToolsBtn = document.querySelector('.btn-secondary');
+  if (guidedToolsBtn) {
+    guidedToolsBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const resourcesSection = document.querySelector('#resources');
+      if (resourcesSection) {
+        resourcesSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
+
+  // 3. Make navigation menu links work
+  const navLinks = document.querySelectorAll('nav a');
+  
+  navLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const linkText = this.textContent.trim();
+      
+      if (linkText === 'Services') {
+        // Open services page
+        window.location.href = 'services.html';
+      } else if (linkText === 'Home') {
+        // Scroll to top of homepage
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (linkText === 'Wellness tools') {
+        const wellnessSection = document.querySelector('#wellness-tools');
+        if (wellnessSection) {
+          wellnessSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else if (linkText === 'Resources') {
+        const resourcesSection = document.querySelector('#resources');
+        if (resourcesSection) {
+          resourcesSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+})();
+
+// ==================== MAKE WELLNESS TOOLS BUTTON FUNCTIONAL ====================
+(function() {
+  // Function to navigate to Wellness Tools page
+  function goToWellnessTools(e) {
+    e.preventDefault();
+    window.location.href = 'wellness-tools.html';
+  }
+  
+  // 1. Make the "Wellness Tools" navigation link work
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    if (link.textContent.trim() === 'Wellness tools' || 
+        link.textContent.trim() === 'Wellness Tools') {
+      link.addEventListener('click', goToWellnessTools);
+    }
+  });
+  
+  // 2. Make any button or link that says "Wellness Tools" work
+  const allElements = document.querySelectorAll('a, button, .btn, .tool-link');
+  allElements.forEach(element => {
+    const text = element.textContent.trim();
+    if (text === 'Wellness tools' || 
+        text === 'Wellness Tools' || 
+        text.includes('Wellness Tools')) {
+      element.addEventListener('click', goToWellnessTools);
+    }
+  });
+  
+  // 3. If you have a specific wellness tools button (add this if you create one)
+  const wellnessBtn = document.querySelector('.wellness-btn');
+  if (wellnessBtn) {
+    wellnessBtn.addEventListener('click', goToWellnessTools);
+  }
+  
+  console.log('Wellness Tools button is now functional! 🧘');
+})();
+
+
+
+// ==================== MAKE RESOURCES BUTTON FUNCTIONAL ====================
+(function() {
+  // Function to navigate to Resources page
+  function goToResourcesPage(e) {
+    e.preventDefault();
+    window.location.href = 'resources.html';
+  }
+  
+  // 1. Make the "Resources" navigation link work
+  const navLinks = document.querySelectorAll('nav a');
+  navLinks.forEach(link => {
+    if (link.textContent.trim() === 'Resources' || 
+        link.textContent.trim() === 'resources') {
+      link.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 2. Make any button or link that says "Resources" or "Guided Tools" work
+  const allElements = document.querySelectorAll('a, button, .btn, .btn-secondary, .btn-primary');
+  allElements.forEach(element => {
+    const text = element.textContent.trim();
+    if (text === 'Resources' || 
+        text === 'Guided Tools' ||
+        text === 'Guided Tools →' ||
+        text === 'Explore Resources' ||
+        text.includes('Resources') && text.length < 30) {
+      element.addEventListener('click', goToResourcesPage);
+    }
+  });
+  
+  // 3. Specifically target the secondary button (Guided Tools)
+  const secondaryBtn = document.querySelector('.btn-secondary');
+  if (secondaryBtn && secondaryBtn.textContent.includes('Guided')) {
+    secondaryBtn.addEventListener('click', goToResourcesPage);
+  }
+  
+  // 4. Target any resource-related buttons (if you add them later)
+  const resourceBtns = document.querySelectorAll('.resource-btn, [data-page="resources"]');
+  resourceBtns.forEach(btn => {
+    btn.addEventListener('click', goToResourcesPage);
+  });
+  
+  console.log('✅ Resources button is now functional!');
+})();
+
+</script>
+</body>
+</html>
